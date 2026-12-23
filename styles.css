@@ -185,3 +185,7 @@ h3 { margin: 0 0 .5rem; font-size: 1.3rem; font-weight: 800; }
   html { scroll-behavior: auto; }
   .btn, .social-card { transition: none; }
 }
+
+/* Games section: show the full 16:9 game preview without cropping */
+#games .feature-media { display: flex; align-items: center; justify-content: center; background: var(--pine-deep); }
+#games .feature-media img { width: 100%; height: auto; object-fit: contain; }
