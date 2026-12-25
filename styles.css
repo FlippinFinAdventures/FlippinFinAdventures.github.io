@@ -125,18 +125,24 @@ h3 { margin: 0 0 .35rem; font-size: 1.15rem; font-weight: 800; line-height: 1.25
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 1rem 1.1rem 1.05rem;
 }
+/* Channel cards: compact photo thumbnail beside the text on desktop, banner on top on mobile */
 .channel {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: .9rem; align-items: start;
+  padding: 0; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr); align-items: stretch;
   border-top: 4px solid var(--lake);
 }
-.channel > :not(.card-icon) { grid-column: 2; }
-.channel .card-icon { grid-column: 1; grid-row: 1 / span 4; }
-.channel:nth-child(2) { border-top-color: var(--sunset); }
-.channel p { color: var(--ink-soft); margin: 0 0 .55rem; font-size: .93rem; line-height: 1.45; }
-.card-icon {
-  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
-  border-radius: 11px; background: var(--sky); font-size: 1.45rem; line-height: 1;
+.channel-alt { border-top-color: var(--sunset); }
+.channel-media { position: relative; display: block; background: var(--pine-deep); min-height: 0; }
+.channel-media img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center;
 }
+.channel-badge {
+  position: absolute; left: .5rem; bottom: .5rem; font-size: .64rem; font-weight: 800; letter-spacing: .04em;
+  color: #fff; background: rgba(15, 42, 51, .78); border: 1px solid rgba(255,255,255,.28);
+  padding: .12rem .5rem; border-radius: 999px; line-height: 1.4;
+}
+.channel-body { padding: .9rem 1.05rem .95rem; display: flex; flex-direction: column; }
+.channel p { color: var(--ink-soft); margin: 0 0 .55rem; font-size: .93rem; line-height: 1.45; }
 .card-link { margin-top: auto; font-weight: 700; font-size: .92rem; text-decoration: none; }
 .card-link:hover { text-decoration: underline; }
 .handle { font-size: .8rem; color: var(--ink-soft); margin: .2rem 0 0 !important; }
@@ -200,7 +206,8 @@ h3 { margin: 0 0 .35rem; font-size: 1.15rem; font-weight: 800; line-height: 1.25
   .nav { display: none; }
   .grid-2, .feature { grid-template-columns: 1fr; }
   .section { padding: 1.5rem 0; }
-  .channel { grid-template-columns: auto minmax(0, 1fr); }
+  .channel { grid-template-columns: 1fr; }
+  .channel-media img { position: static; height: auto; aspect-ratio: 16 / 9; }
   .feature-body { padding: 1rem 1.1rem 1.1rem; }
   .footer-inner { justify-content: center; text-align: center; }
 }
