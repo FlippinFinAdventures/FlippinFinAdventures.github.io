@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Sound Generator · FlippinFinAdventures</title>
+  <meta name="description" content="Create and download free, royalty-free acoustic background music clips up to 30 seconds with seamless looping — built 100% in your browser.">
+  <meta name="theme-color" content="#0f2a33">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to generator</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="FlippinFinAdventures home">
+        <img src="/assets/favicon-192.png" alt="" width="36" height="36">
+        <span>FlippinFin<span class="brand-accent">Adventures</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/games/">Games</a>
+        <a href="/links/">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="sg-hero">
+    <div class="wrap sg-hero-inner">
+      <p class="eyebrow">Creator Tool · Preview Prototype</p>
+      <h1>Flippin Fin Sound Generator</h1>
+      <p class="tagline">Build warm, real-instrument acoustic clips up to 30 seconds — with true seamless looping and instant free <code>.wav</code> downloads right in your browser.</p>
+      <div class="sg-badges">
+        <span class="sg-badge accent">100% Royalty-Free · MIT Samples</span>
+        <span class="sg-badge">Seamless Loop Export</span>
+        <span class="sg-badge">Real Multi-Sampled Instruments</span>
+        <span class="sg-badge">Runs Locally · $0 Server Cost</span>
+      </div>
+    </div>
+  </section>
+
+  <main id="main" class="sg-main">
+    <div class="wrap">
+      <!-- Style Presets -->
+      <div class="preset-grid" id="presetGrid" role="group" aria-label="Style presets"></div>
+
+      <!-- Studio Player & Waveform -->
+      <section class="studio-card" aria-label="Audio preview and download">
+        <div class="studio-top">
+          <div class="studio-meta">
+            <span class="duration-pill" id="durationBadge">16.0s · 8 bars</span>
+            <span class="seed-pill" id="seedBadge">Groove #104</span>
+          </div>
+          <span class="status-text" id="statusText">Ready — click Play to audition real acoustic samples</span>
+        </div>
+
+        <div class="wave-wrap">
+          <canvas id="waveformCanvas" width="960" height="112" aria-label="Audio waveform preview"></canvas>
+          <span class="wave-loop-tag" id="waveModeTag">Seamless Loop</span>
+          <span class="wave-time" id="waveTime">0:00.0 / 0:16.0</span>
+        </div>
+
+        <div class="transport-row">
+          <button type="button" class="sg-btn sg-btn-play" id="playBtn">
+            <svg id="playIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+            <span id="playBtnLabel">Play Preview</span>
+          </button>
+          <button type="button" class="sg-btn sg-btn-secondary" id="newGrooveBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.65 6.35A7.95 7.95 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.1A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+            New Groove
+          </button>
+          <button type="button" class="sg-btn sg-btn-download" id="downloadBtn">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v11.17l3.59-3.58L17 11l-5 5-5-5 1.41-1.41L11 13.17V2h1z"/></svg>
+            Download .wav (Free)
+          </button>
+          <label class="loop-toggle" title="Repeat seamlessly in the browser to audition the loop seam">
+            <input type="checkbox" id="loopPreviewToggle" checked>
+            <span>Loop Preview</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- Controls + Mixer -->
+      <div class="sg-grid">
+        <section class="panel" aria-labelledby="groove-heading">
+          <div class="panel-head">
+            <h2 id="groove-heading">Tempo, Key &amp; Loop Settings</h2>
+            <span class="panel-sub">Bar-locked ≤ 30s</span>
+          </div>
+
+          <div class="ctrl-group">
+            <label class="ctrl-label" for="bpmSlider">
+              <span>Tempo (BPM)</span>
+              <span class="ctrl-val" id="bpmValue">102 BPM</span>
+            </label>
+            <input class="sg-range" type="range" id="bpmSlider" min="70" max="140" step="1" value="102">
+          </div>
+
+          <div class="ctrl-group ctrl-row-2">
+            <div>
+              <label class="ctrl-label" for="keySelect"><span>Musical Key</span></label>
+              <select class="sg-select" id="keySelect">
+                <option value="G_maj">G Major (Warm Acoustic)</option>
+                <option value="C_maj">C Major (Bright Open)</option>
+                <option value="D_maj">D Major (Upbeat Folk)</option>
+                <option value="A_maj">A Major (Crisp Outdoor)</option>
+                <option value="E_min">E Minor (Mellow River)</option>
+                <option value="A_min">A Minor (Reflective)</option>
+                <option value="D_min">D Minor (Deep Backcountry)</option>
+              </select>
+            </div>
+            <div>
+              <label class="ctrl-label" for="grooveSelect"><span>Beat / Groove</span></label>
+              <select class="sg-select" id="grooveSelect">
+                <option value="acoustic_strum">Acoustic Strum</option>
+                <option value="driving_adventure">Driving Adventure</option>
+                <option value="laid_back_brush">Laid-Back Brush</option>
+                <option value="folk_bounce">Folk Bounce</option>
+                <option value="minimal_pulse">Minimal Pulse</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label">
+              <span>Clip Length (Bars)</span>
+              <span class="ctrl-val" id="barsDurationNote">18.8s</span>
+            </div>
+            <div class="seg-group" id="barsGroup" role="group" aria-label="Clip length in bars">
+              <button type="button" class="seg-btn" data-bars="4">4 Bars</button>
+              <button type="button" class="seg-btn active" data-bars="8">8 Bars</button>
+              <button type="button" class="seg-btn" data-bars="16">16 Bars</button>
+            </div>
+            <p class="ctrl-hint" id="barsHint">Automatically caps bar counts that exceed 30.0s at your chosen tempo.</p>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-label"><span>Export Mode</span></div>
+            <div class="seg-group" id="modeGroup" role="group" aria-label="Export mode">
+              <button type="button" class="seg-btn active" data-mode="loop">Seamless Loop</button>
+              <button type="button" class="seg-btn" data-mode="oneshot">One-Shot (Clean Ending)</button>
+            </div>
+            <p class="ctrl-hint" id="modeHint">Wraps reverb &amp; note decay tails cleanly into bar 1 so repeating in CapCut, Premiere, or games has zero click or gap.</p>
+          </div>
+        </section>
+
+        <section class="panel" aria-labelledby="mixer-heading">
+          <div class="panel-head">
+            <h2 id="mixer-heading">Real Instrument Mixer</h2>
+            <span class="panel-sub">Toggle &amp; blend layers</span>
+          </div>
+
+          <div class="mixer-list" id="mixerList"></div>
+
+          <div class="amb-row">
+            <span>Ambience Texture:</span>
+            <select class="sg-select" id="ambienceType" aria-label="Nature ambience texture">
+              <option value="river">Colorado River Flow</option>
+              <option value="campfire">Campfire Warmth</option>
+            </select>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sg-note">
+        <div>
+          <strong>Monetization-Safe Audio:</strong> Built from MIT-licensed multi-sampled acoustic recordings (FluidR3_GM) + warm room convolution reverb. Exports lossless 16-bit 44.1 kHz stereo <code>.wav</code> with zero server uploads.
+        </div>
+        <a href="./CREDITS.md">Sample Credits &amp; MIT License →</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 FlippinFinAdventures · Colorado Front Range</p>
+      <p class="footer-links">
+        <a href="/">Home</a> ·
+        <a href="/games/">Games</a> ·
+        <a href="/links/">Links</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "196da2d0b7604292bf527c5672e22771"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
