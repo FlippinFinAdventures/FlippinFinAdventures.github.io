@@ -9,11 +9,14 @@ All instrument samples used in the Flippin Fin Sound Generator are derived from 
 - **License:** MIT License
 - **Patches Used:**
   - Acoustic Steel Guitar (GM Bank 0, Program 25 — multi-sampled E2–E5)
+  - Nylon Acoustic Guitar (GM Bank 0, Program 24 — multi-sampled E2–E5)
   - Acoustic Grand Piano (GM Bank 0, Program 0 — multi-sampled C2–C6)
+  - Warm Electric Piano / Rhodes (GM Bank 0, Program 4 — multi-sampled C2–C6)
+  - Warm Strings Pad / Slow Strings (GM Bank 0, Program 49 — multi-sampled C2–C6)
   - Folk Banjo (GM Bank 0, Program 105 — multi-sampled D3–D5)
   - Acoustic Upright Bass (GM Bank 0, Program 32 — multi-sampled E1–G3)
   - Acoustic Standard & Brush Drum Kits (GM Bank 128, Programs 0 & 40)
-  - TR-808 Drum Kit (GM Bank 128, Program 25) — punchy kick, hand clap, tight snare, and crisp closed hi-hat used by the Hip-Hop / Rap grooves (`kick_punch`, `clap`, `snare_tight`, `hat_trap`)
+  - TR-808 Drum Kit (GM Bank 128, Program 25) — punchy kick, hand clap, tight snare, and crisp closed hi-hat used by Hip-Hop / Rap grooves and the Modern 808 / Vintage Boom-Bap kit options (`kick_punch`, `clap`, `snare_tight`, `hat_trap`)
 
 ## Nature Ambience & Reverb
 - River and campfire ambience textures and the warm room convolution impulse response are synthesized procedurally in-browser via the Web Audio API with zero external audio assets.

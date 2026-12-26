@@ -7,6 +7,9 @@ const SAMPLE_MAP = {
   guitar: [40, 43, 46, 49, 52, 55, 58, 61, 64, 67, 70, 73, 76],
   piano:  [36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84],
   banjo:  [50, 54, 58, 62, 66, 70, 74],
+  epiano: [36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84],
+  strings:[36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84],
+  nylon:  [40, 43, 46, 49, 52, 55, 58, 61, 64, 67, 70, 73, 76],
   bass:   [28, 31, 34, 37, 40, 43, 46, 49, 52, 55],
   drums:  ["kick", "snare", "rim", "hat_closed", "hat_open", "shaker", "crash", "brush_tap", "brush_swish", "kick_punch", "clap", "snare_tight", "hat_trap"]
 };
@@ -54,6 +57,9 @@ const PRESETS = [
       guitar:   { on: true,  vol: 86 },
       piano:    { on: false, vol: 45 },
       banjo:    { on: false, vol: 50 },
+      epiano:   { on: false, vol: 60 },
+      strings:  { on: false, vol: 55 },
+      nylon:    { on: false, vol: 65 },
       bass:     { on: true,  vol: 76 },
       drums:    { on: true,  vol: 58 },
       ambience: { on: true,  vol: 26 }
@@ -75,6 +81,9 @@ const PRESETS = [
       guitar:   { on: true,  vol: 86 },
       piano:    { on: true,  vol: 48 },
       banjo:    { on: true,  vol: 68 },
+      epiano:   { on: false, vol: 60 },
+      strings:  { on: false, vol: 55 },
+      nylon:    { on: false, vol: 65 },
       bass:     { on: true,  vol: 76 },
       drums:    { on: true,  vol: 76 },
       ambience: { on: false, vol: 20 }
@@ -96,6 +105,9 @@ const PRESETS = [
       guitar:   { on: true,  vol: 56 },
       piano:    { on: true,  vol: 86 },
       banjo:    { on: false, vol: 40 },
+      epiano:   { on: false, vol: 60 },
+      strings:  { on: false, vol: 55 },
+      nylon:    { on: false, vol: 65 },
       bass:     { on: true,  vol: 74 },
       drums:    { on: true,  vol: 56 },
       ambience: { on: true,  vol: 34 }
@@ -117,6 +129,9 @@ const PRESETS = [
       guitar:   { on: true,  vol: 70 },
       piano:    { on: true,  vol: 82 },
       banjo:    { on: false, vol: 45 },
+      epiano:   { on: false, vol: 60 },
+      strings:  { on: false, vol: 55 },
+      nylon:    { on: false, vol: 65 },
       bass:     { on: true,  vol: 70 },
       drums:    { on: true,  vol: 62 },
       ambience: { on: false, vol: 18 }
@@ -138,6 +153,9 @@ const PRESETS = [
       guitar:   { on: true,  vol: 84 },
       piano:    { on: false, vol: 42 },
       banjo:    { on: true,  vol: 78 },
+      epiano:   { on: false, vol: 60 },
+      strings:  { on: false, vol: 55 },
+      nylon:    { on: false, vol: 65 },
       bass:     { on: true,  vol: 78 },
       drums:    { on: true,  vol: 66 },
       ambience: { on: true,  vol: 20 }
@@ -159,6 +177,9 @@ const PRESETS = [
       guitar:   { on: false, vol: 40 },
       piano:    { on: true,  vol: 80 },
       banjo:    { on: false, vol: 40 },
+      epiano:   { on: false, vol: 60 },
+      strings:  { on: false, vol: 55 },
+      nylon:    { on: false, vol: 65 },
       bass:     { on: true,  vol: 82 },
       drums:    { on: true,  vol: 84 },
       ambience: { on: false, vol: 16 }
@@ -180,15 +201,89 @@ const PRESETS = [
       guitar:   { on: false, vol: 36 },
       piano:    { on: true,  vol: 74 },
       banjo:    { on: false, vol: 36 },
+      epiano:   { on: false, vol: 60 },
+      strings:  { on: false, vol: 55 },
+      nylon:    { on: false, vol: 65 },
       bass:     { on: true,  vol: 84 },
       drums:    { on: true,  vol: 86 },
       ambience: { on: false, vol: 14 }
     }
+  },
+  {
+    id: "lofi_chillhop",
+    name: "Lo-Fi Chillhop",
+    slug: "lofi-chillhop",
+    desc: "Swung Rhodes electric piano, mellow bass & warm pocket",
+    bpm: 80,
+    key: "E_min",
+    groove: "lofi_chillhop",
+    bars: 8,
+    guitarStyle: "fingerpick",
+    ambienceType: "river",
+    seed: 812,
+    mixer: {
+      guitar:   { on: false, vol: 40 },
+      piano:    { on: false, vol: 45 },
+      banjo:    { on: false, vol: 35 },
+      epiano:   { on: true,  vol: 84 },
+      strings:  { on: false, vol: 45 },
+      nylon:    { on: false, vol: 50 },
+      bass:     { on: true,  vol: 76 },
+      drums:    { on: true,  vol: 72 },
+      ambience: { on: true,  vol: 24 }
+    }
+  },
+  {
+    id: "road_trip_rock",
+    name: "Road Trip Rock",
+    slug: "road-trip-rock",
+    desc: "Driving full acoustic rock kit, big guitar & bright piano",
+    bpm: 124,
+    key: "A_maj",
+    groove: "road_trip_rock",
+    bars: 8,
+    guitarStyle: "strum",
+    ambienceType: "river",
+    seed: 904,
+    mixer: {
+      guitar:   { on: true,  vol: 88 },
+      piano:    { on: true,  vol: 58 },
+      banjo:    { on: false, vol: 40 },
+      epiano:   { on: false, vol: 45 },
+      strings:  { on: false, vol: 40 },
+      nylon:    { on: false, vol: 40 },
+      bass:     { on: true,  vol: 80 },
+      drums:    { on: true,  vol: 82 },
+      ambience: { on: false, vol: 14 }
+    }
+  },
+  {
+    id: "cinematic_trail",
+    name: "Cinematic Trail",
+    slug: "cinematic-trail",
+    desc: "Lush strings pad, grand piano swells & half-time drums",
+    bpm: 78,
+    key: "D_min",
+    groove: "cinematic_trail",
+    bars: 8,
+    guitarStyle: "fingerpick",
+    ambienceType: "river",
+    seed: 961,
+    mixer: {
+      guitar:   { on: false, vol: 42 },
+      piano:    { on: true,  vol: 78 },
+      banjo:    { on: false, vol: 30 },
+      epiano:   { on: false, vol: 45 },
+      strings:  { on: true,  vol: 82 },
+      nylon:    { on: false, vol: 45 },
+      bass:     { on: true,  vol: 76 },
+      drums:    { on: true,  vol: 62 },
+      ambience: { on: true,  vol: 22 }
+    }
   }
 ];
 
-
-// --- Rhythm Grooves (14) ---
+// --- Rhythm Grooves (17) ---
 // Drum hits are [row, step, velocity, sample, minEnergy]
 // rows: kick | snare | hat | shaker   (16th-note steps: 16 per 4/4 bar, 12 per 3/4 bar)
 // minEnergy: 0 = always, 1 = balanced+full, 2 = full only
@@ -247,7 +342,23 @@ const GROOVES = {
             ["snare",8,.84,"clap",0],["snare",8,.40,"snare_tight",0],
             ["hat",0,.40,"hat_trap",0],["hat",2,.32,"hat_trap",0],["hat",4,.40,"hat_trap",0],["hat",6,.32,"hat_trap",0],["hat",8,.40,"hat_trap",0],["hat",10,.32,"hat_trap",0],["hat",12,.40,"hat_trap",0],["hat",14,.34,"hat_trap",0],
             ["hat",1,.20,"hat_trap",1],["hat",3,.20,"hat_trap",1],["hat",5,.20,"hat_trap",1],["hat",7,.20,"hat_trap",1],["hat",9,.20,"hat_trap",1],["hat",13,.20,"hat_trap",1],["hat",15,.22,"hat_trap",1]],
-    trapRolls: true }
+    trapRolls: true },
+  lofi_chillhop: { label: "Lo-Fi Chillhop", beats: 4, feel: "swung", kit: "acoustic", guitar: "fingerpick",
+    drums: [["kick",0,.74,"kick",0],["kick",7,.48,"kick",1],["kick",10,.64,"kick",0],
+            ["snare",4,.60,"brush_swish",0],["snare",4,.42,"rim",0],["snare",12,.62,"brush_swish",0],["snare",12,.44,"rim",0],["snare",15,.22,"brush_tap",2],
+            ["hat",0,.30,"hat_closed",0],["hat",2,.20,"hat_closed",1],["hat",4,.30,"hat_closed",0],["hat",6,.20,"hat_closed",1],["hat",8,.30,"hat_closed",0],["hat",10,.20,"hat_closed",1],["hat",12,.30,"hat_closed",0],["hat",14,.22,"hat_closed",1],
+            ["shaker",2,.18,"shaker",1],["shaker",10,.18,"shaker",1]] },
+  road_trip_rock: { label: "Road Trip Rock", beats: 4, feel: "straight", kit: "acoustic", guitar: "strum",
+    drums: [["kick",0,.84,"kick",0],["kick",6,.58,"kick",1],["kick",8,.78,"kick",0],["kick",10,.56,"kick",1],
+            ["snare",4,.80,"snare",0],["snare",12,.82,"snare",0],["snare",15,.28,"snare",2],
+            ["hat",0,.48,"hat_closed",0],["hat",2,.34,"hat_closed",0],["hat",4,.48,"hat_closed",0],["hat",6,.34,"hat_closed",0],["hat",8,.48,"hat_closed",0],["hat",10,.34,"hat_closed",0],["hat",12,.48,"hat_closed",0],["hat",14,.38,"hat_open",1],
+            ["hat",1,.18,"hat_closed",2],["hat",5,.18,"hat_closed",2],["hat",9,.18,"hat_closed",2],["hat",13,.18,"hat_closed",2]],
+    crashOnFirstBar: true, openHatEnd: true },
+  cinematic_trail: { label: "Cinematic Trail", beats: 4, feel: "straight", kit: "acoustic", guitar: "sustain",
+    drums: [["kick",0,.78,"kick",0],["kick",10,.46,"kick",1],["snare",8,.68,"snare",0],["snare",8,.38,"brush_swish",0],
+            ["shaker",0,.24,"shaker",1],["shaker",4,.20,"shaker",1],["shaker",8,.24,"shaker",1],["shaker",12,.20,"shaker",1],
+            ["hat",6,.22,"hat_closed",2],["hat",14,.26,"hat_open",2]],
+    crashOnFirstBar: true }
 };
 
 const GRID_ROWS = [
@@ -280,11 +391,35 @@ function activeDrumHits(grooveId, energy) {
 function gridFromGroove(grooveId, energy) {
   const steps = stepsPerBar(grooveId);
   const grid = {};
-  for (const r of GRID_ROWS) grid[r.id] = Array(steps).fill(false);
+  for (const r of GRID_ROWS) grid[r.id] = Array(steps).fill(0);
   for (const h of activeDrumHits(grooveId, energy)) {
-    if (h.step < steps) grid[h.row][h.step] = true;
+    if (h.step < steps) {
+      const level = h.vel < 0.34 ? 1 : 2; // 1 = soft ghost note, 2 = normal hit
+      if (level > grid[h.row][h.step]) grid[h.row][h.step] = level;
+    }
   }
   return grid;
+}
+
+function remapDrumSample(sample, drumKit) {
+  if (!drumKit || drumKit === "auto") return sample;
+  if (drumKit === "acoustic") {
+    const m = { kick_punch: "kick", snare_tight: "snare", clap: "snare", brush_swish: "snare", brush_tap: "rim", hat_trap: "hat_closed" };
+    return m[sample] || sample;
+  }
+  if (drumKit === "brush") {
+    const m = { kick_punch: "kick", snare: "brush_swish", snare_tight: "brush_swish", clap: "brush_swish", hat_closed: "brush_tap", hat_trap: "brush_tap", hat_open: "shaker" };
+    return m[sample] || sample;
+  }
+  if (drumKit === "boombap") {
+    const m = { kick: "kick_punch", snare: "snare_tight", brush_swish: "snare_tight", brush_tap: "rim", hat_closed: "hat_trap" };
+    return m[sample] || sample;
+  }
+  if (drumKit === "trap808") {
+    const m = { kick: "kick_punch", snare: "clap", brush_swish: "clap", rim: "snare_tight", brush_tap: "snare_tight", hat_closed: "hat_trap", shaker: "hat_trap" };
+    return m[sample] || sample;
+  }
+  return sample;
 }
 
 function customRowSample(row, grooveId) {
@@ -297,12 +432,15 @@ function customRowSample(row, grooveId) {
 }
 
 const MIXER_META = [
-  { id: "guitar",   name: "Acoustic Guitar", sub: "Multi-sampled steel string" },
-  { id: "piano",    name: "Warm Piano",      sub: "Multi-sampled grand piano" },
-  { id: "banjo",    name: "Folk Banjo",      sub: "Acoustic pluck & rolls" },
-  { id: "bass",     name: "Acoustic Bass",   sub: "Upright double bass" },
-  { id: "drums",    name: "Drums & Percussion", sub: "Acoustic kit, brushes & hip-hop kit" },
-  { id: "ambience", name: "Nature Ambience", sub: "Seamless river / campfire" }
+  { id: "guitar",   name: "Steel Guitar",     sub: "Acoustic steel string" },
+  { id: "nylon",    name: "Nylon Guitar",     sub: "Warm nylon / bossa" },
+  { id: "piano",    name: "Grand Piano",      sub: "Warm acoustic piano" },
+  { id: "epiano",   name: "Electric Piano",   sub: "Warm Rhodes keys" },
+  { id: "strings",  name: "Strings Pad",      sub: "Lush slow strings swell" },
+  { id: "banjo",    name: "Folk Banjo",       sub: "Acoustic pluck & rolls" },
+  { id: "bass",     name: "Acoustic Bass",    sub: "Upright double bass" },
+  { id: "drums",    name: "Drums & Kits",     sub: "Acoustic, brush & 808" },
+  { id: "ambience", name: "Nature Ambience",  sub: "Seamless river / campfire" }
 ];
 
 // --- State ---
@@ -319,6 +457,9 @@ const state = {
   ambienceType: PRESETS[0].ambienceType,
   feel: "straight",
   energy: "balanced",
+  drumKit: "auto",
+  voiceover: false,
+  bar4Fill: false,
   customDrums: false,
   grid: null,
   mixer: structuredClone(PRESETS[0].mixer)
@@ -860,7 +1001,7 @@ function applyEnergyToV1Events(events, cfg) {
   return events.concat(extra);
 }
 
-// Custom Beat Grid drums: replaces only the drum layer, with accents and micro-timing.
+// Custom Beat Grid drums: supports 3-state cells (0=off, 1=ghost, 2=normal) with accents & human timing.
 function scheduleCustomGridDrums(cfg) {
   const rng = mulberry32(cfg.seed * 31337 + 99);
   const bpb = beatsPerBar(cfg.groove);
@@ -873,10 +1014,12 @@ function scheduleCustomGridDrums(cfg) {
     for (const r of GRID_ROWS) {
       const rowArr = (cfg.grid && cfg.grid[r.id]) || [];
       for (let s = 0; s < Math.min(steps, rowArr.length); s++) {
-        if (!rowArr[s]) continue;
-        let vel = s % 4 === 0 ? 0.76 : s % 2 === 0 ? 0.58 : 0.44;
+        const level = Number(rowArr[s]) || 0;
+        if (level <= 0) continue;
+        let vel = s % 4 === 0 ? 0.76 : s % 2 === 0 ? 0.58 : 0.46;
         if (r.id === "hat" || r.id === "shaker") vel *= 0.72;
-        vel = Math.max(0.12, Math.min(1, vel + (rng() * 2 - 1) * 0.05));
+        if (level === 1) vel *= 0.46; // soft ghost note
+        vel = Math.max(0.10, Math.min(1, vel + (rng() * 2 - 1) * 0.05));
         const beatPos = swingBeats(s * 0.25, cfg.feel || "straight");
         let t = bar * barSec + beatPos * beatSec + ((rng() * 2 - 1) * 5) / 1000;
         if (cfg.mode === "loop") {
@@ -890,16 +1033,196 @@ function scheduleCustomGridDrums(cfg) {
   return out;
 }
 
-function buildEvents(cfg) {
-  if (!V1_GROOVES.has(cfg.groove)) return buildEventsExpanded(cfg);
-  let events = buildEventsV1(cfg);
-  if (cfg.customDrums && cfg.grid && cfg.mixer.drums.on && cfg.mixer.drums.vol > 0) {
-    const ending = cfg.mode === "oneshot" ? cfg.bars * 4 * (60 / cfg.bpm) : Infinity;
-    events = events.filter((ev) => ev.inst !== "drums" || ev.time >= ending - 1e-6);
-    events = events.concat(scheduleCustomGridDrums(cfg));
+// Schedule the 3 new instruments (Warm Electric Piano, Warm Strings Pad, Nylon Guitar)
+// Uses its own deterministic PRNG so v1 classic presets are NEVER perturbed!
+function scheduleExtraInstruments(cfg) {
+  const hasEpiano  = cfg.mixer.epiano?.on  && cfg.mixer.epiano.vol > 0;
+  const hasStrings = cfg.mixer.strings?.on && cfg.mixer.strings.vol > 0;
+  const hasNylon   = cfg.mixer.nylon?.on   && cfg.mixer.nylon.vol > 0;
+  if (!hasEpiano && !hasStrings && !hasNylon) return [];
+
+  const progRng = mulberry32(cfg.seed * 7919 + 13);
+  const keyDef = KEYS[cfg.key];
+  const progs = keyDef.minor ? MINOR_PROGRESSIONS : MAJOR_PROGRESSIONS;
+  const prog = progs[Math.floor(progRng() * progs.length)];
+
+  const rng = mulberry32(cfg.seed * 65537 + 31);
+  const gdef = grooveDef(cfg.groove);
+  const bpb = gdef.beats;
+  const beatSec = 60 / cfg.bpm;
+  const barSec = beatSec * bpb;
+  const loopSec = cfg.bars * barSec;
+  const feel = cfg.feel || "straight";
+  const eRank = energyRank(cfg.energy || "balanced");
+  const jitter = (ms) => ((rng() * 2 - 1) * ms) / 1000;
+  const velVar = (base, spread = 0.06) => Math.max(0.12, Math.min(1.0, base + (rng() * 2 - 1) * spread));
+  const out = [];
+
+  const add = (inst, note, time, dur, vel) => {
+    let t = time;
+    if (cfg.mode === "loop") {
+      while (t < 0) t += loopSec;
+      while (t >= loopSec) t -= loopSec;
+    } else if (t < 0) t = 0;
+    out.push({ inst, note, time: t, dur, vel });
+  };
+  const at = (barStart, beatPos, ms = 7) => barStart + swingBeats(beatPos, feel) * beatSec + jitter(ms);
+
+  for (let bar = 0; bar < cfg.bars; bar++) {
+    const chord = degreeToChord(keyDef, prog[bar % prog.length]);
+    const barStart = bar * barSec;
+
+    // 1. Warm Electric Piano / Rhodes
+    if (hasEpiano) {
+      const p = chord.piano;
+      const roll = (beatPos, notes, vel, durBeats, late = 0) => {
+        const t0 = at(barStart, beatPos, 6) + late;
+        notes.forEach((n, idx) => add("epiano", n, t0 + idx * 0.016, beatSec * durBeats, velVar(vel - idx * 0.025, 0.05)));
+      };
+      if (bpb === 3) {
+        roll(0, p, 0.56, 2.0);
+        if (eRank >= 1) roll(2, [p[2], p[3], p[4]], 0.42, 0.9);
+      } else if (cfg.groove === "lofi_chillhop" || cfg.groove === "boom_bap") {
+        roll(0, p, 0.58, 1.9, 0.012);
+        roll(2.5, [p[1], p[2], p[3], p[4]], 0.46, 1.25, 0.014);
+        if (eRank >= 1 && bar % 2 === 1) add("epiano", p[4] + (rng() > 0.5 ? 2 : 0), at(barStart, 3.5, 6), beatSec * 0.8, velVar(0.42, 0.05));
+      } else {
+        roll(0, p, 0.56, 2.1);
+        if (eRank >= 1) roll(2, [p[0], p[2], p[3]], 0.46, 1.5);
+        if (eRank === 2) roll(3.5, [p[3], p[4]], 0.36, 0.55);
+      }
+    }
+
+    // 2. Warm Strings Pad (smooth sustained chord swells across the bar)
+    if (hasStrings) {
+      const p = chord.piano;
+      const padNotes = [p[0], p[2], p[3], p[4]];
+      const padDur = Math.max(1.2, barSec * 0.92);
+      padNotes.forEach((n, idx) => {
+        add("strings", n, barStart + idx * 0.02 + jitter(4), padDur, velVar(0.44 - idx * 0.02, 0.03));
+      });
+    }
+
+    // 3. Nylon Acoustic Guitar (shines on Bossa / Latin, Waltz, and warm fingerpicking)
+    if (hasNylon) {
+      const g = chord.guitar;
+      const pluck = (beatPos, idx, vel, durBeats = 1.25) =>
+        add("nylon", g[idx], at(barStart, beatPos, 7), beatSec * durBeats, velVar(vel, 0.06));
+      const chordPluck = (beatPos, vel, durBeats = 0.85) => {
+        const t0 = at(barStart, beatPos, 7);
+        [g[1], g[2], g[3], g[4]].forEach((n, i) => add("nylon", n, t0 + i * 0.011, beatSec * durBeats, velVar(vel, 0.05)));
+      };
+      if (cfg.groove === "bossa_latin") {
+        pluck(0, 0, 0.66, 1.3);
+        chordPluck(0.5, 0.48, 0.75);
+        chordPluck(1.5, 0.46, 0.75);
+        pluck(2, 1, 0.62, 1.2);
+        chordPluck(2.5, 0.48, 0.75);
+        if (eRank >= 1) chordPluck(3.5, 0.44, 0.6);
+      } else if (bpb === 3) {
+        pluck(0, 0, 0.66, 1.4);
+        chordPluck(1, 0.46, 0.8);
+        chordPluck(2, 0.44, 0.8);
+      } else {
+        const seq = [0, 3, 1, 4, 2, 3, 1, 4];
+        for (let s = 0; s < 8; s++) {
+          if (eRank === 0 && s % 2 === 1) continue;
+          pluck(s * 0.5, seq[s], s % 2 === 0 ? 0.60 : 0.46, 1.35);
+        }
+      }
+    }
   }
-  events = applyEnergyToV1Events(events, cfg);
-  events = applySwingToEvents(events, cfg);
+
+  // One-Shot resolving tonic chord for enabled extra instruments
+  if (cfg.mode === "oneshot") {
+    const tonic = degreeToChord(keyDef, 0);
+    const endT = loopSec;
+    if (hasEpiano) tonic.piano.forEach((n, idx) => add("epiano", n, endT + idx * 0.018, 2.2, 0.56 - idx * 0.03));
+    if (hasStrings) [tonic.piano[0], tonic.piano[2], tonic.piano[3], tonic.piano[4]].forEach((n, idx) => add("strings", n, endT + idx * 0.02, 2.1, 0.44));
+    if (hasNylon) tonic.guitar.forEach((n, idx) => add("nylon", n, endT + idx * 0.022, 2.1, 0.62 - idx * 0.04));
+  }
+
+  return out;
+}
+
+function scheduleBar4Fill(cfg) {
+  if (!cfg.bar4Fill || !cfg.mixer.drums.on || cfg.mixer.drums.vol <= 0) return [];
+  const bpb = beatsPerBar(cfg.groove);
+  const beatSec = 60 / cfg.bpm;
+  const barSec = beatSec * bpb;
+  const loopSec = cfg.bars * barSec;
+  const gdef = grooveDef(cfg.groove);
+  const rng = mulberry32(cfg.seed * 4999 + 17);
+  const fillSnare = gdef.kit === "hiphop" ? "snare_tight" : "snare";
+  const fillKick  = gdef.kit === "hiphop" ? "kick_punch" : "kick";
+  const out = [];
+  const addFill = (sample, barStart, beatPos, vel) => {
+    let t = barStart + swingBeats(beatPos, cfg.feel || "straight") * beatSec + ((rng() * 2 - 1) * 4) / 1000;
+    if (cfg.mode === "loop") {
+      while (t < 0) t += loopSec;
+      while (t >= loopSec) t -= loopSec;
+    } else if (t < 0) t = 0;
+    out.push({ inst: "drums", note: sample, time: t, dur: 1.4, vel });
+  };
+  for (let bar = 3; bar < cfg.bars; bar += 4) {
+    const bs = bar * barSec;
+    const startB = bpb === 3 ? 1.5 : 2.5;
+    addFill(fillSnare, bs, startB, 0.44);
+    addFill(fillSnare, bs, startB + 0.5, 0.52);
+    addFill(fillKick,  bs, startB + 0.75, 0.56);
+    addFill(fillSnare, bs, bpb - 0.5, 0.62);
+    addFill(fillSnare, bs, bpb - 0.25, 0.68);
+  }
+  return out;
+}
+
+function buildEvents(cfg) {
+  let events;
+  if (V1_GROOVES.has(cfg.groove)) {
+    events = buildEventsV1(cfg);
+    if (cfg.customDrums && cfg.grid && cfg.mixer.drums.on && cfg.mixer.drums.vol > 0) {
+      const ending = cfg.mode === "oneshot" ? cfg.bars * 4 * (60 / cfg.bpm) : Infinity;
+      events = events.filter((ev) => ev.inst !== "drums" || ev.time >= ending - 1e-6);
+      events = events.concat(scheduleCustomGridDrums(cfg));
+    }
+    events = applyEnergyToV1Events(events, cfg);
+    events = applySwingToEvents(events, cfg);
+  } else {
+    events = buildEventsExpanded(cfg);
+    if (cfg.customDrums && cfg.grid && cfg.mixer.drums.on && cfg.mixer.drums.vol > 0) {
+      const ending = cfg.mode === "oneshot" ? cfg.bars * beatsPerBar(cfg.groove) * (60 / cfg.bpm) : Infinity;
+      events = events.filter((ev) => ev.inst !== "drums" || ev.time >= ending - 1e-6);
+      events = events.concat(scheduleCustomGridDrums(cfg));
+    }
+  }
+
+  // Append any enabled new instruments (epiano, strings, nylon)
+  const extra = scheduleExtraInstruments(cfg);
+  if (extra.length > 0) events = events.concat(extra);
+
+  // Optional Bar-4 turnaround drum fill
+  if (cfg.bar4Fill) {
+    const fills = scheduleBar4Fill(cfg);
+    if (fills.length > 0) events = events.concat(fills);
+  }
+
+  // Optional Drum Kit override (only touches drum events when not "auto")
+  if (cfg.drumKit && cfg.drumKit !== "auto") {
+    for (const ev of events) {
+      if (ev.inst === "drums") ev.note = remapDrumSample(ev.note, cfg.drumKit);
+    }
+  }
+
+  // Optional Voiceover-Friendly ("Talk-Over Mix") dynamic softening
+  if (cfg.voiceover) {
+    const busyHats = new Set(["hat_closed", "hat_open", "hat_trap", "shaker"]);
+    for (const ev of events) {
+      if (ev.inst === "drums" && busyHats.has(ev.note)) ev.vel *= 0.72;
+      else if (ev.inst === "banjo") ev.vel *= 0.76;
+      else if ((ev.inst === "piano" || ev.inst === "epiano") && ev.note >= 72) ev.vel *= 0.80;
+    }
+  }
+
   return events;
 }
 
@@ -1198,16 +1521,7 @@ function buildEventsExpanded(cfg) {
         addNote("drums", sample, t, 1.5, velVar(vel, 0.04));
       };
 
-      if (cfg.customDrums && cfg.grid) {
-        for (const r of GRID_ROWS) {
-          const rowArr = cfg.grid[r.id] || [];
-          for (let s = 0; s < Math.min(steps, rowArr.length); s++) {
-            if (!rowArr[s]) continue;
-            const accent = s % 4 === 0 ? 0.78 : 0.6;
-            hit(customRowSample(r.id, cfg.groove), s, accent);
-          }
-        }
-      } else {
+      if (!cfg.customDrums) {
         if (gdef.crashOnFirstBar && bar === 0) addNote("drums", "crash", barStart, 1.8, 0.34);
         for (const h of activeDrumHits(cfg.groove, energy)) {
           let sample = h.sample;
@@ -1310,18 +1624,31 @@ async function renderClip() {
   reverbGain.connect(lowShelf);
 
   lowShelf.connect(mudDip);
-  mudDip.connect(airShelf);
+  if (state.voiceover) {
+    const talkCarve = offline.createBiquadFilter();
+    talkCarve.type = "peaking";
+    talkCarve.frequency.value = 2000;
+    talkCarve.Q.value = 0.9;
+    talkCarve.gain.value = -3.5;
+    mudDip.connect(talkCarve);
+    talkCarve.connect(airShelf);
+  } else {
+    mudDip.connect(airShelf);
+  }
   airShelf.connect(comp);
   comp.connect(masterGain);
   masterGain.connect(offline.destination);
 
   // Instrument buses with stereo placement & tailored reverb sends
   const instConfig = {
-    guitar: { pan: -0.22, gain: 0.72, rev: 0.34 },
-    piano:  { pan:  0.22, gain: 0.68, rev: 0.42 },
-    banjo:  { pan:  0.34, gain: 0.56, rev: 0.30 },
-    bass:   { pan:  0.00, gain: 0.88, rev: 0.06 },
-    drums:  { pan:  0.00, gain: 0.78, rev: 0.18 }
+    guitar:  { pan: -0.22, gain: 0.72, rev: 0.34 },
+    nylon:   { pan: -0.26, gain: 0.72, rev: 0.38 },
+    piano:   { pan:  0.22, gain: 0.68, rev: 0.42 },
+    epiano:  { pan:  0.18, gain: 0.68, rev: 0.44 },
+    strings: { pan:  0.00, gain: 0.50, rev: 0.62 },
+    banjo:   { pan:  0.34, gain: 0.56, rev: 0.30 },
+    bass:    { pan:  0.00, gain: 0.88, rev: 0.06 },
+    drums:   { pan:  0.00, gain: 0.78, rev: 0.18 }
   };
 
   const buses = {};
@@ -1362,18 +1689,27 @@ async function renderClip() {
     src.playbackRate.value = rate;
 
     const noteGain = offline.createGain();
-    noteGain.gain.setValueAtTime(ev.vel, ev.time);
-    if (ev.inst !== "drums") {
-      const releaseStart = ev.time + Math.max(0.08, ev.dur);
+    if (ev.inst === "strings") {
+      // Smooth orchestral swell so string pads blend organically
+      noteGain.gain.setValueAtTime(0.001, ev.time);
+      noteGain.gain.linearRampToValueAtTime(ev.vel, ev.time + 0.18);
+      const releaseStart = ev.time + Math.max(0.25, ev.dur);
       noteGain.gain.setValueAtTime(ev.vel, releaseStart);
-      noteGain.gain.exponentialRampToValueAtTime(0.001, releaseStart + 0.28);
+      noteGain.gain.exponentialRampToValueAtTime(0.001, releaseStart + 0.45);
+    } else {
+      noteGain.gain.setValueAtTime(ev.vel, ev.time);
+      if (ev.inst !== "drums") {
+        const releaseStart = ev.time + Math.max(0.08, ev.dur);
+        noteGain.gain.setValueAtTime(ev.vel, releaseStart);
+        noteGain.gain.exponentialRampToValueAtTime(0.001, releaseStart + 0.28);
+      }
     }
 
     src.connect(noteGain);
     noteGain.connect(buses[ev.inst]);
     src.start(ev.time);
     if (ev.inst !== "drums") {
-      src.stop(ev.time + ev.dur + 0.34);
+      src.stop(ev.time + ev.dur + (ev.inst === "strings" ? 0.52 : 0.34));
     }
   }
 
@@ -1726,9 +2062,16 @@ function syncUI() {
   if (meterEl) meterEl.textContent = `${meter}/4 · ${stepsPerBar(state.groove)} steps · ${grooveDef(state.groove).label}`;
   const badge = document.getElementById("customBadge");
   if (badge) badge.hidden = !state.customDrums;
+  const kitEl = document.getElementById("drumKitSelect");
+  if (kitEl) kitEl.value = state.drumKit;
+  const voEl = document.getElementById("voiceoverToggle");
+  if (voEl) voEl.checked = state.voiceover;
+  const fillEl = document.getElementById("bar4FillToggle");
+  if (fillEl) fillEl.checked = state.bar4Fill;
   const resetBtn = document.getElementById("resetGridBtn");
   if (resetBtn) resetBtn.disabled = !state.customDrums;
   renderBeatGrid();
+  renderFavorites();
 
   // Mixer rows
   for (const m of MIXER_META) {
@@ -1769,6 +2112,8 @@ function applyPreset(presetId) {
   state.mixer = structuredClone(p.mixer);
   state.feel = grooveDef(state.groove).feel;
   state.energy = "balanced";
+  state.drumKit = "auto";
+  state.bar4Fill = false;
   resetCustomGrid();
   markDirty(true);
 }
@@ -1795,14 +2140,194 @@ function renderBeatGrid() {
   for (const r of GRID_ROWS) {
     html += `<span class="bg-row-label">${r.label}</span>`;
     for (let s = 0; s < steps; s++) {
-      const on = !!(state.grid && state.grid[r.id] && state.grid[r.id][s]);
-      html += `<button type="button" class="bg-cell row-${r.id}${on ? " on" : ""}${s % 4 === 0 ? " beat-start" : ""}" data-row="${r.id}" data-step="${s}" aria-pressed="${on}" aria-label="${r.label} step ${s + 1}"></button>`;
+      const lv = Number((state.grid && state.grid[r.id] && state.grid[r.id][s]) || 0);
+      const cls = lv === 2 ? " on" : lv === 1 ? " ghost" : "";
+      const lbl = lv === 2 ? "normal" : lv === 1 ? "ghost" : "off";
+      html += `<button type="button" class="bg-cell row-${r.id}${cls}${s % 4 === 0 ? " beat-start" : ""}" data-row="${r.id}" data-step="${s}" aria-pressed="${lv > 0}" aria-label="${r.label} step ${s + 1} (${lbl})"></button>`;
     }
   }
   host.innerHTML = html;
 }
 
 // --- Build Dynamic DOM ---
+
+// --- Musical Drum Randomizer ---
+function randomizeBeatGrid() {
+  const steps = stepsPerBar(state.groove);
+  const rng = mulberry32((Date.now() ^ (state.seed * 2654435761)) >>> 0);
+  const g = {
+    kick: Array(steps).fill(0),
+    snare: Array(steps).fill(0),
+    hat: Array(steps).fill(0),
+    shaker: Array(steps).fill(0)
+  };
+  if (steps === 12) {
+    // 3/4 musical waltz pattern
+    g.kick[0] = 2;
+    if (rng() > 0.5) g.kick[6] = 1;
+    g.snare[4] = 2;
+    g.snare[8] = 2;
+    if (rng() > 0.55) g.snare[10] = 1;
+    for (let s = 0; s < 12; s += 2) {
+      if (rng() > 0.25) g.shaker[s] = s % 4 === 0 ? 2 : 1;
+    }
+    if (rng() > 0.4) { g.hat[4] = 1; g.hat[8] = 1; }
+  } else {
+    // 4/4 musical groove pattern (never random noise!)
+    g.kick[0] = 2;
+    const kickPool = [6, 7, 8, 10, 11, 14];
+    const kCount = 1 + Math.floor(rng() * 3);
+    for (let i = 0; i < kCount; i++) {
+      const idx = kickPool[Math.floor(rng() * kickPool.length)];
+      g.kick[idx] = rng() > 0.3 ? 2 : 1;
+    }
+    // Backbeat snare on 2 & 4 (or half-time on 3)
+    if (rng() > 0.22) {
+      g.snare[4] = 2;
+      g.snare[12] = 2;
+      if (rng() > 0.45) g.snare[rng() > 0.5 ? 7 : 15] = 1; // tasteful ghost note
+    } else {
+      g.snare[8] = 2;
+      if (rng() > 0.4) g.snare[14] = 1;
+    }
+    // Steady hats/shaker with natural accents
+    const useHat = rng() > 0.3;
+    const row = useHat ? g.hat : g.shaker;
+    for (let s = 0; s < 16; s += 2) {
+      row[s] = s % 4 === 0 ? 2 : 1;
+    }
+    if (rng() > 0.5) row[15] = 1;
+    if (useHat && rng() > 0.45) {
+      g.shaker[4] = 1;
+      g.shaker[12] = 1;
+    }
+  }
+  state.grid = g;
+  state.customDrums = true;
+  if (!state.mixer.drums.on) state.mixer.drums.on = true;
+}
+
+// --- Favorites (localStorage) & Shareable Track Links ---
+const FAV_STORAGE_KEY = "ff_soundgen_favs_v1";
+
+function serializeStateObj() {
+  const obj = {
+    p: state.presetId, b: state.bpm, k: state.key, g: state.groove,
+    n: state.bars, m: state.mode, s: state.seed, f: state.feel,
+    e: state.energy, dk: state.drumKit, vo: state.voiceover ? 1 : 0,
+    bf: state.bar4Fill ? 1 : 0, gs: state.guitarStyle, at: state.ambienceType,
+    mx: Object.fromEntries(Object.entries(state.mixer).map(([k, v]) => [k, [v.on ? 1 : 0, v.vol]]))
+  };
+  if (state.customDrums && state.grid) {
+    obj.cd = 1;
+    obj.gr = state.grid;
+  }
+  return obj;
+}
+
+function applySerializedState(obj) {
+  if (!obj || typeof obj !== "object") return false;
+  if (obj.p && PRESETS.some((x) => x.id === obj.p)) state.presetId = obj.p;
+  if (typeof obj.b === "number") state.bpm = Math.max(70, Math.min(140, Math.round(obj.b)));
+  if (obj.k && KEYS[obj.k]) state.key = obj.k;
+  if (obj.g && GROOVES[obj.g]) state.groove = obj.g;
+  if (obj.n === 4 || obj.n === 8 || obj.n === 16) state.bars = obj.n;
+  if (obj.m === "loop" || obj.m === "oneshot") {
+    state.mode = obj.m;
+    state.loopPreview = state.mode === "loop";
+  }
+  if (typeof obj.s === "number") state.seed = Math.max(1, Math.min(999, Math.round(obj.s)));
+  if (obj.f === "straight" || obj.f === "swung") state.feel = obj.f;
+  if (obj.e === "sparse" || obj.e === "balanced" || obj.e === "full") state.energy = obj.e;
+  if (["auto", "acoustic", "brush", "boombap", "trap808"].includes(obj.dk)) state.drumKit = obj.dk;
+  state.voiceover = !!obj.vo;
+  state.bar4Fill = !!obj.bf;
+  if (obj.gs) state.guitarStyle = obj.gs;
+  if (obj.at === "river" || obj.at === "campfire") state.ambienceType = obj.at;
+  if (obj.mx && typeof obj.mx === "object") {
+    for (const m of MIXER_META) {
+      const entry = obj.mx[m.id];
+      if (Array.isArray(entry)) {
+        state.mixer[m.id] = { on: !!entry[0], vol: Math.max(0, Math.min(100, Number(entry[1]) || 0)) };
+      } else if (!state.mixer[m.id]) {
+        state.mixer[m.id] = { on: false, vol: 50 };
+      }
+    }
+  }
+  if (obj.cd && obj.gr) {
+    state.customDrums = true;
+    state.grid = obj.gr;
+  } else {
+    resetCustomGrid();
+  }
+  return true;
+}
+
+function encodeShareHash() {
+  const json = JSON.stringify(serializeStateObj());
+  const b64 = btoa(unescape(encodeURIComponent(json))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  return "#t=" + b64;
+}
+
+function restoreFromHash(hashStr = window.location.hash) {
+  if (!hashStr || !hashStr.startsWith("#t=")) return false;
+  try {
+    let b64 = hashStr.slice(3).replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    const json = decodeURIComponent(escape(atob(b64)));
+    return applySerializedState(JSON.parse(json));
+  } catch (err) {
+    console.warn("Could not parse track link:", err);
+    return false;
+  }
+}
+
+function loadFavorites() {
+  try {
+    const raw = localStorage.getItem(FAV_STORAGE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveFavoritesList(list) {
+  try {
+    localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify(list.slice(0, 12)));
+  } catch {}
+}
+
+function saveCurrentFavorite() {
+  const list = loadFavorites();
+  const gLabel = grooveDef(state.groove).label;
+  const kLabel = KEYS[state.key]?.label.replace(" Major", "").replace(" Minor", "m") || state.key;
+  const label = `${gLabel} · ${state.bpm} BPM · ${kLabel}`;
+  const entry = { id: String(Date.now()), label, data: serializeStateObj() };
+  list.unshift(entry);
+  saveFavoritesList(list);
+  renderFavorites();
+  setStatus(`Saved favorite: ${label}`, false);
+}
+
+function renderFavorites() {
+  const bar = document.getElementById("favBar");
+  const listEl = document.getElementById("favList");
+  if (!bar || !listEl) return;
+  const favs = loadFavorites();
+  bar.hidden = favs.length === 0;
+  listEl.innerHTML = favs
+    .map(
+      (f) => `
+        <span class="fav-chip">
+          <button type="button" class="fav-load" data-fav-load="${f.id}">${f.label}</button>
+          <button type="button" class="fav-del" data-fav-del="${f.id}" aria-label="Delete ${f.label}" title="Remove">×</button>
+        </span>
+      `
+    )
+    .join("");
+}
+
 function initUI() {
   const presetGrid = document.getElementById("presetGrid");
   presetGrid.innerHTML = PRESETS.map(
@@ -1857,8 +2382,68 @@ function initUI() {
   document.getElementById("grooveSelect").addEventListener("change", (e) => {
     state.groove = e.target.value;
     state.feel = grooveDef(state.groove).feel;
+    if (state.groove === "bossa_latin" && !state.mixer.nylon.on) {
+      state.mixer.nylon = { on: true, vol: 80 };
+      state.mixer.guitar.on = false;
+    }
     resetCustomGrid();
     markDirty(true);
+  });
+
+  document.getElementById("drumKitSelect").addEventListener("change", (e) => {
+    state.drumKit = e.target.value;
+    markDirty(true);
+  });
+
+  document.getElementById("voiceoverToggle").addEventListener("change", (e) => {
+    state.voiceover = e.target.checked;
+    markDirty(true);
+  });
+
+  document.getElementById("bar4FillToggle").addEventListener("change", (e) => {
+    state.bar4Fill = e.target.checked;
+    markDirty(true);
+  });
+
+  document.getElementById("randomizeGridBtn").addEventListener("click", () => {
+    randomizeBeatGrid();
+    markDirty(true);
+  });
+
+  document.getElementById("saveFavBtn").addEventListener("click", () => {
+    saveCurrentFavorite();
+  });
+
+  document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+    const hash = encodeShareHash();
+    try { history.replaceState(null, "", hash); } catch {}
+    const fullUrl = window.location.href;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(fullUrl);
+      }
+      setStatus("Shareable track link copied to clipboard!", false);
+    } catch {
+      setStatus("Track link updated in address bar — copy URL to share!", false);
+    }
+  });
+
+  document.getElementById("favList").addEventListener("click", (e) => {
+    const loadBtn = e.target.closest("[data-fav-load]");
+    if (loadBtn) {
+      const fav = loadFavorites().find((x) => x.id === loadBtn.dataset.favLoad);
+      if (fav && applySerializedState(fav.data)) {
+        markDirty(true);
+        setStatus(`Loaded favorite: ${fav.label}`, false);
+      }
+      return;
+    }
+    const delBtn = e.target.closest("[data-fav-del]");
+    if (delBtn) {
+      const next = loadFavorites().filter((x) => x.id !== delBtn.dataset.favDel);
+      saveFavoritesList(next);
+      renderFavorites();
+    }
   });
 
   document.getElementById("feelGroup").addEventListener("click", (e) => {
@@ -1882,7 +2467,8 @@ function initUI() {
     const row = cell.dataset.row;
     const step = Number(cell.dataset.step);
     if (!state.grid) state.grid = gridFromGroove(state.groove, state.energy);
-    state.grid[row][step] = !state.grid[row][step];
+    const cur = Number(state.grid[row][step]) || 0;
+    state.grid[row][step] = cur === 0 ? 2 : cur === 2 ? 1 : 0; // Off -> Normal -> Ghost -> Off
     state.customDrums = true;
     if (!state.mixer.drums.on) state.mixer.drums.on = true;
     markDirty(true);
@@ -1937,7 +2523,8 @@ function initUI() {
       const preset = PRESETS.find((p) => p.id === state.presetId) || PRESETS[0];
       const keySlug = KEYS[state.key]?.slug || "key";
       const modeSlug = state.mode === "loop" ? "loop" : "oneshot";
-      const filename = `flippin-fin-${preset.slug}-${state.bpm}bpm-${keySlug}-${modeSlug}.wav`;
+      const trackSlug = state.groove === preset.groove ? preset.slug : state.groove.replaceAll("_", "-");
+      const filename = `flippin-fin-${trackSlug}-${state.bpm}bpm-${keySlug}-${modeSlug}.wav`;
 
       const url = URL.createObjectURL(wavBlob);
       const a = document.createElement("a");
@@ -1958,6 +2545,7 @@ function initUI() {
 
   window.addEventListener("resize", () => drawWaveform(renderedBuffer, 0));
 
+  restoreFromHash();
   syncUI();
   drawWaveform(null, 0);
 }
@@ -1975,10 +2563,23 @@ window.__SG_TEST__ = {
     markDirty(false);
   },
   toggleCell: (row, step) => {
-    state.grid[row][step] = !state.grid[row][step];
+    const cur = Number(state.grid[row][step]) || 0;
+    state.grid[row][step] = cur === 0 ? 2 : cur === 2 ? 1 : 0;
     state.customDrums = true;
     markDirty(false);
   },
+  setOptions: (opts = {}) => {
+    if (opts.drumKit !== undefined) state.drumKit = opts.drumKit;
+    if (opts.voiceover !== undefined) state.voiceover = !!opts.voiceover;
+    if (opts.bar4Fill !== undefined) state.bar4Fill = !!opts.bar4Fill;
+    markDirty(false);
+  },
+  randomize: () => { randomizeBeatGrid(); markDirty(false); },
+  encodeHash: () => encodeShareHash(),
+  restoreHash: (h) => { const ok = restoreFromHash(h); markDirty(false); return ok; },
+  saveFav: () => saveCurrentFavorite(),
+  getFavs: () => loadFavorites(),
+  getEvents: () => buildEvents(state),
   getState: () => ({ groove: state.groove, feel: state.feel, energy: state.energy, customDrums: state.customDrums, beats: beatsPerBar(state.groove), grid: state.grid, bpm: state.bpm, bars: state.bars }),
   grooveCount: () => Object.keys(GROOVES).length,
   presetCount: () => PRESETS.length,

@@ -35,11 +35,11 @@
     <div class="wrap sg-hero-inner">
       <p class="eyebrow">Creator Tool · Preview Prototype</p>
       <h1>Flippin Fin Sound Generator</h1>
-      <p class="tagline">Build warm, real-instrument acoustic clips up to 30 seconds — with true seamless looping and instant free <code>.wav</code> downloads right in your browser.</p>
+      <p class="tagline">Build warm, real-instrument music clips up to 30 seconds — with true seamless looping and instant free <code>.wav</code> downloads right in your browser.</p>
       <div class="sg-badges">
         <span class="sg-badge accent">100% Royalty-Free · MIT Samples</span>
         <span class="sg-badge">Seamless Loop Export</span>
-        <span class="sg-badge">Real Multi-Sampled Instruments</span>
+        <span class="sg-badge">8 Real Multi-Sampled Instruments</span>
         <span class="sg-badge">Runs Locally · $0 Server Cost</span>
       </div>
     </div>
@@ -47,14 +47,14 @@
 
   <main id="main" class="sg-main">
     <div class="wrap">
-      <!-- Style Presets -->
+      <!-- Style Presets (10 cards: exact 5x2 on desktop, 2x5 on mobile) -->
       <div class="preset-grid" id="presetGrid" role="group" aria-label="Style presets"></div>
 
       <!-- Studio Player & Waveform -->
       <section class="studio-card" aria-label="Audio preview and download">
         <div class="studio-top">
           <div class="studio-meta">
-            <span class="duration-pill" id="durationBadge">16.0s · 8 bars</span>
+            <span class="duration-pill" id="durationBadge">20.9s · 8 bars · 4/4</span>
             <span class="seed-pill" id="seedBadge">Groove #104</span>
           </div>
           <span class="status-text" id="statusText">Ready — click Play to audition real acoustic samples</span>
@@ -63,7 +63,7 @@
         <div class="wave-wrap">
           <canvas id="waveformCanvas" width="960" height="112" aria-label="Audio waveform preview"></canvas>
           <span class="wave-loop-tag" id="waveModeTag">Seamless Loop</span>
-          <span class="wave-time" id="waveTime">0:00.0 / 0:16.0</span>
+          <span class="wave-time" id="waveTime">0:00.0 / 0:20.9</span>
         </div>
 
         <div class="transport-row">
@@ -79,10 +79,24 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zm7-18v11.17l3.59-3.58L17 11l-5 5-5-5 1.41-1.41L11 13.17V2h1z"/></svg>
             Download .wav (Free)
           </button>
+          <button type="button" class="sg-btn sg-btn-secondary sg-btn-compact" id="saveFavBtn" title="Save current track settings to your browser favorites">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+            Save Favorite
+          </button>
+          <button type="button" class="sg-btn sg-btn-secondary sg-btn-compact" id="copyLinkBtn" title="Copy a shareable link to this exact groove">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/></svg>
+            Copy Track Link
+          </button>
           <label class="loop-toggle" title="Repeat seamlessly in the browser to audition the loop seam">
             <input type="checkbox" id="loopPreviewToggle" checked>
             <span>Loop Preview</span>
           </label>
+        </div>
+
+        <!-- Saved Favorites Bar (shown when >= 1 favorite saved) -->
+        <div class="fav-bar" id="favBar" hidden>
+          <span class="fav-bar-label">Saved Favorites:</span>
+          <div class="fav-list" id="favList"></div>
         </div>
       </section>
 
@@ -97,9 +111,9 @@
           <div class="ctrl-group">
             <label class="ctrl-label" for="bpmSlider">
               <span>Tempo (BPM)</span>
-              <span class="ctrl-val" id="bpmValue">102 BPM</span>
+              <span class="ctrl-val" id="bpmValue">92 BPM</span>
             </label>
-            <input class="sg-range" type="range" id="bpmSlider" min="70" max="140" step="1" value="102">
+            <input class="sg-range" type="range" id="bpmSlider" min="70" max="140" step="1" value="92">
           </div>
 
           <div class="ctrl-group ctrl-row-2">
@@ -132,10 +146,12 @@
                 <option value="syncopated_pop">Upbeat Syncopated Pop</option>
                 <option value="boom_bap">90s Boom-Bap Hip-Hop</option>
                 <option value="trap_rap">Modern Rap / Trap</option>
+                <option value="lofi_chillhop">Lo-Fi Chillhop</option>
+                <option value="road_trip_rock">Road Trip Rock</option>
+                <option value="cinematic_trail">Cinematic Trail</option>
               </select>
             </div>
           </div>
-
 
           <div class="ctrl-group ctrl-row-2">
             <div>
@@ -154,12 +170,32 @@
               </div>
             </div>
           </div>
-          <p class="ctrl-hint feel-hint">Swung delays the off-beats for a relaxed shuffle. Energy scales how busy the rhythm, strums, and fills are.</p>
+          <p class="ctrl-hint feel-hint">Swung delays off-beats for a relaxed shuffle. Energy scales rhythmic busyness and fills.</p>
+
+          <div class="ctrl-group ctrl-row-2">
+            <div>
+              <label class="ctrl-label" for="drumKitSelect"><span>Drum Kit</span></label>
+              <select class="sg-select" id="drumKitSelect">
+                <option value="auto">Auto (Preset Default)</option>
+                <option value="acoustic">Acoustic Studio</option>
+                <option value="brush">Warm Brush</option>
+                <option value="boombap">Vintage Boom-Bap</option>
+                <option value="trap808">Modern 808</option>
+              </select>
+            </div>
+            <div>
+              <div class="ctrl-label"><span>Talk-Over Mix</span></div>
+              <label class="switch-card" for="voiceoverToggle">
+                <input type="checkbox" id="voiceoverToggle">
+                <span><strong>Voiceover-Friendly</strong><small>Carves 2 kHz &amp; softens hats</small></span>
+              </label>
+            </div>
+          </div>
 
           <div class="ctrl-group">
             <div class="ctrl-label">
               <span>Clip Length (Bars)</span>
-              <span class="ctrl-val" id="barsDurationNote">18.8s</span>
+              <span class="ctrl-val" id="barsDurationNote">20.9s</span>
             </div>
             <div class="seg-group" id="barsGroup" role="group" aria-label="Clip length in bars">
               <button type="button" class="seg-btn" data-bars="4">4 Bars</button>
@@ -182,7 +218,7 @@
         <section class="panel" aria-labelledby="mixer-heading">
           <div class="panel-head">
             <h2 id="mixer-heading">Real Instrument Mixer</h2>
-            <span class="panel-sub">Toggle &amp; blend layers</span>
+            <span class="panel-sub">8 instruments + ambience</span>
           </div>
 
           <div class="mixer-list" id="mixerList"></div>
@@ -197,7 +233,6 @@
         </section>
       </div>
 
-
       <!-- Optional Custom Beat Grid (collapsed by default) -->
       <details class="panel beat-grid-panel" id="beatGridPanel">
         <summary class="beat-grid-summary">
@@ -207,8 +242,19 @@
         </summary>
         <div class="beat-grid-body">
           <div class="beat-grid-toolbar">
-            <p class="ctrl-hint">Tap cells to turn drum hits on or off. Editing switches the drum layer to your custom pattern; switching grooves reloads the grid.</p>
-            <button type="button" class="sg-btn sg-btn-secondary sg-btn-small" id="resetGridBtn">Reset to Groove</button>
+            <div class="bg-legend">
+              <span>Tap cell: <strong>Normal</strong> → <strong>Ghost</strong> → <strong>Off</strong></span>
+              <span class="legend-chip"><i class="dot normal"></i> Normal</span>
+              <span class="legend-chip"><i class="dot ghost"></i> Ghost</span>
+            </div>
+            <div class="bg-actions">
+              <label class="fill-toggle" title="Add a tasteful drum turnaround fill on bar 4">
+                <input type="checkbox" id="bar4FillToggle">
+                <span>Bar-4 Fill</span>
+              </label>
+              <button type="button" class="sg-btn sg-btn-secondary sg-btn-small" id="randomizeGridBtn">Randomize Drums</button>
+              <button type="button" class="sg-btn sg-btn-secondary sg-btn-small" id="resetGridBtn">Reset to Groove</button>
+            </div>
           </div>
           <div class="beat-grid-scroll">
             <div class="beat-grid" id="beatGrid" role="group" aria-label="Custom beat grid"></div>
@@ -218,7 +264,7 @@
 
       <aside class="sg-note">
         <div>
-          <strong>Monetization-Safe Audio:</strong> Built from MIT-licensed multi-sampled acoustic recordings (FluidR3_GM) + warm room convolution reverb. Exports lossless 16-bit 44.1 kHz stereo <code>.wav</code> with zero server uploads.
+          <strong>Monetization-Safe Audio:</strong> Built from MIT-licensed multi-sampled recordings (FluidR3_GM) + warm room convolution reverb. Exports lossless 16-bit 44.1 kHz stereo <code>.wav</code> with zero server uploads.
         </div>
         <a href="./CREDITS.md">Sample Credits &amp; MIT License →</a>
       </aside>
