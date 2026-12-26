@@ -245,3 +245,7 @@ h3 { margin: 0 0 .35rem; font-size: 1.15rem; font-weight: 800; line-height: 1.25
   .games-overview-shots img { height: auto; aspect-ratio: 16 / 9; }
   .games-overview-body { padding: 1rem 1.1rem 1.1rem; }
 }
+
+/* Creator Tools feature card: show the full 16:9 tool preview without cropping */
+.tools-feature .feature-media { display: flex; align-items: center; background: var(--pine-deep); }
+.tools-feature .feature-media img { height: auto; aspect-ratio: 16 / 9; object-fit: contain; object-position: center; }
