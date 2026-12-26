@@ -51,6 +51,7 @@ a:focus-visible, .btn:focus-visible { outline: 3px solid var(--sunset); outline-
 .nav { display: flex; gap: 1.25rem; }
 .nav a { color: #d6e6ec; text-decoration: none; font-size: .95rem; font-weight: 600; }
 .nav a:hover { color: #fff; }
+.nav a[aria-current="page"] { color: #fff; }
 
 /* Hero: compact split on desktop (text + full banner artwork), stacked on mobile */
 .hero {
