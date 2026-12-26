@@ -13,6 +13,7 @@ All instrument samples used in the Flippin Fin Sound Generator are derived from 
   - Folk Banjo (GM Bank 0, Program 105 — multi-sampled D3–D5)
   - Acoustic Upright Bass (GM Bank 0, Program 32 — multi-sampled E1–G3)
   - Acoustic Standard & Brush Drum Kits (GM Bank 128, Programs 0 & 40)
+  - TR-808 Drum Kit (GM Bank 128, Program 25) — punchy kick, hand clap, tight snare, and crisp closed hi-hat used by the Hip-Hop / Rap grooves (`kick_punch`, `clap`, `snare_tight`, `hat_trap`)
 
 ## Nature Ambience & Reverb
 - River and campfire ambience textures and the warm room convolution impulse response are synthesized procedurally in-browser via the Web Audio API with zero external audio assets.

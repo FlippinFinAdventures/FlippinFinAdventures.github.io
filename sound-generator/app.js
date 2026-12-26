@@ -8,7 +8,7 @@ const SAMPLE_MAP = {
   piano:  [36, 40, 44, 48, 52, 56, 60, 64, 68, 72, 76, 80, 84],
   banjo:  [50, 54, 58, 62, 66, 70, 74],
   bass:   [28, 31, 34, 37, 40, 43, 46, 49, 52, 55],
-  drums:  ["kick", "snare", "rim", "hat_closed", "hat_open", "shaker", "crash", "brush_tap", "brush_swish"]
+  drums:  ["kick", "snare", "rim", "hat_closed", "hat_open", "shaker", "crash", "brush_tap", "brush_swish", "kick_punch", "clap", "snare_tight", "hat_trap"]
 };
 
 const KEYS = {
@@ -142,15 +142,166 @@ const PRESETS = [
       drums:    { on: true,  vol: 66 },
       ambience: { on: true,  vol: 20 }
     }
+  },
+  {
+    id: "boom_bap_hiphop",
+    name: "Boom-Bap Hip-Hop",
+    slug: "boom-bap-hiphop",
+    desc: "Dusty head-nod kick/snare, swung hats & mellow piano",
+    bpm: 90,
+    key: "A_min",
+    groove: "boom_bap",
+    bars: 8,
+    guitarStyle: "fingerpick",
+    ambienceType: "river",
+    seed: 641,
+    mixer: {
+      guitar:   { on: false, vol: 40 },
+      piano:    { on: true,  vol: 80 },
+      banjo:    { on: false, vol: 40 },
+      bass:     { on: true,  vol: 82 },
+      drums:    { on: true,  vol: 84 },
+      ambience: { on: false, vol: 16 }
+    }
+  },
+  {
+    id: "modern_rap_groove",
+    name: "Modern Rap Groove",
+    slug: "modern-rap-groove",
+    desc: "Punchy 808-style kick, crisp claps & trap hat rolls",
+    bpm: 136,
+    key: "D_min",
+    groove: "trap_rap",
+    bars: 8,
+    guitarStyle: "fingerpick",
+    ambienceType: "river",
+    seed: 753,
+    mixer: {
+      guitar:   { on: false, vol: 36 },
+      piano:    { on: true,  vol: 74 },
+      banjo:    { on: false, vol: 36 },
+      bass:     { on: true,  vol: 84 },
+      drums:    { on: true,  vol: 86 },
+      ambience: { on: false, vol: 14 }
+    }
   }
 ];
+
+
+// --- Rhythm Grooves (14) ---
+// Drum hits are [row, step, velocity, sample, minEnergy]
+// rows: kick | snare | hat | shaker   (16th-note steps: 16 per 4/4 bar, 12 per 3/4 bar)
+// minEnergy: 0 = always, 1 = balanced+full, 2 = full only
+const GROOVES = {
+  acoustic_strum: { label: "Acoustic Strum", beats: 4, feel: "straight", kit: "acoustic", guitar: "strum",
+    drums: [["kick",0,.68,"kick",0],["kick",10,.52,"kick",1],["shaker",4,.56,"rim",0],["shaker",12,.60,"rim",0],["snare",4,.34,"brush_tap",1],["snare",12,.36,"brush_tap",1],
+            ["shaker",0,.36,"shaker",1],["shaker",2,.22,"shaker",1],["shaker",6,.22,"shaker",1],["shaker",8,.36,"shaker",1],["shaker",10,.22,"shaker",2],["shaker",14,.22,"shaker",2]] },
+  driving_adventure: { label: "Driving Adventure", beats: 4, feel: "straight", kit: "acoustic", guitar: "strum",
+    drums: [["kick",0,.78,"kick",0],["kick",6,.54,"kick",1],["kick",8,.68,"kick",0],["snare",4,.68,"snare",0],["snare",12,.72,"snare",0],
+            ["hat",0,.44,"hat_closed",0],["hat",2,.28,"hat_closed",1],["hat",4,.44,"hat_closed",0],["hat",6,.28,"hat_closed",1],["hat",8,.44,"hat_closed",0],["hat",10,.28,"hat_closed",1],["hat",12,.44,"hat_closed",0],["hat",14,.30,"hat_closed",1],
+            ["hat",1,.18,"hat_closed",2],["hat",3,.18,"hat_closed",2],["hat",5,.18,"hat_closed",2],["hat",7,.18,"hat_closed",2],["hat",9,.18,"hat_closed",2],["hat",11,.18,"hat_closed",2],["hat",13,.18,"hat_closed",2],["hat",15,.18,"hat_closed",2]],
+    crashOnFirstBar: true, openHatEnd: true },
+  laid_back_brush: { label: "Laid-Back Brush", beats: 4, feel: "straight", kit: "acoustic", guitar: "fingerpick",
+    drums: [["kick",0,.56,"kick",0],["kick",10,.42,"kick",1],["snare",4,.54,"brush_swish",0],["snare",12,.56,"brush_swish",0],["snare",2,.28,"brush_tap",1],["snare",8,.30,"brush_tap",1],["snare",14,.28,"brush_tap",2],
+            ["shaker",0,.22,"shaker",1],["shaker",4,.22,"shaker",1],["shaker",8,.22,"shaker",2],["shaker",12,.22,"shaker",2]] },
+  folk_bounce: { label: "Folk Bounce", beats: 4, feel: "straight", kit: "acoustic", guitar: "fingerpick",
+    drums: [["kick",0,.74,"kick",0],["kick",8,.68,"kick",0],["shaker",4,.60,"rim",0],["shaker",12,.64,"rim",0],["snare",4,.44,"brush_tap",1],["snare",12,.46,"brush_tap",1],
+            ["shaker",2,.40,"shaker",1],["shaker",6,.40,"shaker",1],["shaker",10,.40,"shaker",1],["shaker",14,.40,"shaker",1],["shaker",0,.26,"shaker",2],["shaker",8,.26,"shaker",2]] },
+  minimal_pulse: { label: "Minimal Pulse", beats: 4, feel: "straight", kit: "acoustic", guitar: "strum",
+    drums: [["kick",0,.60,"kick",0],["shaker",8,.48,"rim",0],
+            ["shaker",0,.32,"shaker",1],["shaker",2,.18,"shaker",1],["shaker",4,.32,"shaker",1],["shaker",6,.18,"shaker",1],["shaker",10,.18,"shaker",2],["shaker",12,.32,"shaker",2],["shaker",14,.18,"shaker",2]] },
+  country_train: { label: "Country Train", beats: 4, feel: "straight", kit: "acoustic", guitar: "strum",
+    drums: [["kick",0,.74,"kick",0],["kick",8,.70,"kick",0],["kick",4,.40,"kick",2],["kick",12,.40,"kick",2],
+            ["snare",2,.46,"brush_tap",0],["snare",6,.50,"brush_tap",0],["snare",10,.46,"brush_tap",0],["snare",14,.52,"brush_tap",0],
+            ["shaker",0,.30,"shaker",1],["shaker",4,.30,"shaker",1],["shaker",8,.30,"shaker",1],["shaker",12,.30,"shaker",1],["hat",2,.20,"hat_closed",2],["hat",6,.20,"hat_closed",2],["hat",10,.20,"hat_closed",2],["hat",14,.22,"hat_closed",2]] },
+  waltz_campfire: { label: "3/4 Campfire Waltz", beats: 3, feel: "straight", kit: "acoustic", guitar: "waltz",
+    drums: [["kick",0,.66,"kick",0],["snare",4,.42,"brush_swish",0],["snare",8,.42,"brush_swish",0],
+            ["shaker",2,.24,"shaker",1],["shaker",6,.24,"shaker",1],["shaker",10,.24,"shaker",1],["shaker",0,.20,"shaker",2],["shaker",4,.18,"brush_tap",2],["shaker",8,.18,"brush_tap",2]] },
+  bluegrass_boom_chuck: { label: "Bluegrass Boom-Chuck", beats: 4, feel: "straight", kit: "acoustic", guitar: "chuck",
+    drums: [["kick",0,.72,"kick",0],["kick",8,.70,"kick",0],["shaker",4,.62,"rim",0],["shaker",12,.64,"rim",0],
+            ["hat",4,.22,"hat_closed",1],["hat",12,.22,"hat_closed",1],["shaker",2,.18,"shaker",2],["shaker",6,.18,"shaker",2],["shaker",10,.18,"shaker",2],["shaker",14,.18,"shaker",2]] },
+  half_time_cinematic: { label: "Half-Time Cinematic", beats: 4, feel: "straight", kit: "acoustic", guitar: "sustain",
+    drums: [["kick",0,.80,"kick",0],["kick",11,.46,"kick",1],["snare",8,.78,"snare",0],
+            ["hat",0,.26,"hat_closed",1],["hat",4,.24,"hat_closed",1],["hat",8,.26,"hat_closed",1],["hat",12,.24,"hat_closed",1],["shaker",6,.20,"shaker",2],["shaker",14,.22,"shaker",2],["kick",14,.34,"kick",2]] },
+  porch_blues_shuffle: { label: "Porch Blues Shuffle", beats: 4, feel: "swung", kit: "acoustic", guitar: "shuffle",
+    drums: [["kick",0,.70,"kick",0],["kick",8,.66,"kick",0],["kick",10,.42,"kick",1],["snare",4,.64,"snare",0],["snare",12,.66,"snare",0],
+            ["hat",0,.40,"hat_closed",0],["hat",2,.26,"hat_closed",1],["hat",4,.40,"hat_closed",0],["hat",6,.26,"hat_closed",1],["hat",8,.40,"hat_closed",0],["hat",10,.26,"hat_closed",1],["hat",12,.40,"hat_closed",0],["hat",14,.28,"hat_closed",1],
+            ["snare",7,.20,"brush_tap",2],["snare",15,.22,"brush_tap",2]] },
+  bossa_latin: { label: "Bossa / Acoustic Latin", beats: 4, feel: "straight", kit: "acoustic", guitar: "bossa",
+    drums: [["kick",0,.62,"kick",0],["kick",6,.52,"kick",0],["kick",8,.56,"kick",1],["kick",14,.48,"kick",1],
+            ["snare",0,.46,"rim",0],["snare",3,.42,"rim",0],["snare",6,.44,"rim",0],["snare",10,.42,"rim",0],["snare",12,.44,"rim",1],
+            ["shaker",0,.30,"shaker",0],["shaker",2,.22,"shaker",1],["shaker",4,.30,"shaker",0],["shaker",6,.22,"shaker",1],["shaker",8,.30,"shaker",0],["shaker",10,.22,"shaker",1],["shaker",12,.30,"shaker",0],["shaker",14,.22,"shaker",1],
+            ["shaker",1,.14,"shaker",2],["shaker",5,.14,"shaker",2],["shaker",9,.14,"shaker",2],["shaker",13,.14,"shaker",2]] },
+  syncopated_pop: { label: "Upbeat Syncopated Pop", beats: 4, feel: "straight", kit: "acoustic", guitar: "pop",
+    drums: [["kick",0,.78,"kick",0],["kick",3,.56,"kick",1],["kick",7,.50,"kick",1],["kick",10,.66,"kick",0],
+            ["snare",4,.70,"snare",0],["snare",12,.72,"snare",0],["snare",15,.24,"rim",2],
+            ["hat",0,.40,"hat_closed",0],["hat",2,.30,"hat_closed",0],["hat",4,.40,"hat_closed",0],["hat",6,.30,"hat_closed",0],["hat",8,.40,"hat_closed",0],["hat",10,.30,"hat_closed",0],["hat",12,.40,"hat_closed",0],["hat",14,.32,"hat_open",1],
+            ["hat",1,.18,"hat_closed",2],["hat",3,.18,"hat_closed",2],["hat",5,.18,"hat_closed",2],["hat",9,.18,"hat_closed",2],["hat",11,.18,"hat_closed",2],["hat",13,.18,"hat_closed",2]] },
+  boom_bap: { label: "90s Boom-Bap Hip-Hop", beats: 4, feel: "swung", kit: "hiphop", guitar: "stab",
+    drums: [["kick",0,.86,"kick_punch",0],["kick",7,.62,"kick_punch",1],["kick",10,.74,"kick_punch",0],["kick",13,.40,"kick_punch",2],
+            ["snare",4,.80,"snare_tight",0],["snare",12,.82,"snare_tight",0],["snare",15,.26,"snare_tight",2],
+            ["hat",0,.42,"hat_trap",0],["hat",2,.30,"hat_trap",1],["hat",4,.42,"hat_trap",0],["hat",6,.30,"hat_trap",1],["hat",8,.42,"hat_trap",0],["hat",10,.30,"hat_trap",1],["hat",12,.42,"hat_trap",0],["hat",14,.30,"hat_trap",1],
+            ["hat",3,.16,"hat_trap",2],["hat",11,.16,"hat_trap",2]] },
+  trap_rap: { label: "Modern Rap / Trap", beats: 4, feel: "straight", kit: "hiphop", guitar: "stab",
+    drums: [["kick",0,.90,"kick_punch",0],["kick",6,.72,"kick_punch",1],["kick",10,.80,"kick_punch",0],["kick",11,.60,"kick_punch",2],["kick",14,.66,"kick_punch",1],
+            ["snare",8,.84,"clap",0],["snare",8,.40,"snare_tight",0],
+            ["hat",0,.40,"hat_trap",0],["hat",2,.32,"hat_trap",0],["hat",4,.40,"hat_trap",0],["hat",6,.32,"hat_trap",0],["hat",8,.40,"hat_trap",0],["hat",10,.32,"hat_trap",0],["hat",12,.40,"hat_trap",0],["hat",14,.34,"hat_trap",0],
+            ["hat",1,.20,"hat_trap",1],["hat",3,.20,"hat_trap",1],["hat",5,.20,"hat_trap",1],["hat",7,.20,"hat_trap",1],["hat",9,.20,"hat_trap",1],["hat",13,.20,"hat_trap",1],["hat",15,.22,"hat_trap",1]],
+    trapRolls: true }
+};
+
+const GRID_ROWS = [
+  { id: "kick", label: "Kick" },
+  { id: "snare", label: "Snare / Clap" },
+  { id: "hat", label: "Hi-Hat" },
+  { id: "shaker", label: "Shaker / Rim" }
+];
+
+function grooveDef(id) { return GROOVES[id] || GROOVES.acoustic_strum; }
+function beatsPerBar(grooveId) { return grooveDef(grooveId).beats; }
+function stepsPerBar(grooveId) { return beatsPerBar(grooveId) * 4; }
+function energyRank(energy) { return energy === "sparse" ? 0 : energy === "full" ? 2 : 1; }
+
+// Hits active for a groove at a given energy (deduped per row+step, loudest wins)
+function activeDrumHits(grooveId, energy) {
+  const g = grooveDef(grooveId);
+  const rank = energyRank(energy);
+  const map = new Map();
+  for (const [row, step, vel, sample, minE] of g.drums) {
+    if (minE > rank) continue;
+    if (energy === "sparse" && minE === 0 && row === "hat" && step % 4 !== 0 && g.kit !== "hiphop") continue;
+    const k = row + ":" + step;
+    const prev = map.get(k);
+    if (!prev || vel > prev.vel) map.set(k, { row, step, vel, sample });
+  }
+  return [...map.values()];
+}
+
+function gridFromGroove(grooveId, energy) {
+  const steps = stepsPerBar(grooveId);
+  const grid = {};
+  for (const r of GRID_ROWS) grid[r.id] = Array(steps).fill(false);
+  for (const h of activeDrumHits(grooveId, energy)) {
+    if (h.step < steps) grid[h.row][h.step] = true;
+  }
+  return grid;
+}
+
+function customRowSample(row, grooveId) {
+  const g = grooveDef(grooveId);
+  if (g.kit === "hiphop") {
+    return { kick: "kick_punch", snare: grooveId === "trap_rap" ? "clap" : "snare_tight", hat: "hat_trap", shaker: "rim" }[row];
+  }
+  const brushy = grooveId === "laid_back_brush" || grooveId === "waltz_campfire" || grooveId === "country_train";
+  return { kick: "kick", snare: brushy ? "brush_swish" : "snare", hat: "hat_closed", shaker: "shaker" }[row];
+}
 
 const MIXER_META = [
   { id: "guitar",   name: "Acoustic Guitar", sub: "Multi-sampled steel string" },
   { id: "piano",    name: "Warm Piano",      sub: "Multi-sampled grand piano" },
   { id: "banjo",    name: "Folk Banjo",      sub: "Acoustic pluck & rolls" },
   { id: "bass",     name: "Acoustic Bass",   sub: "Upright double bass" },
-  { id: "drums",    name: "Acoustic Drums",  sub: "Real kit & brushes" },
+  { id: "drums",    name: "Drums & Percussion", sub: "Acoustic kit, brushes & hip-hop kit" },
   { id: "ambience", name: "Nature Ambience", sub: "Seamless river / campfire" }
 ];
 
@@ -166,8 +317,13 @@ const state = {
   seed: PRESETS[0].seed,
   guitarStyle: PRESETS[0].guitarStyle,
   ambienceType: PRESETS[0].ambienceType,
+  feel: "straight",
+  energy: "balanced",
+  customDrums: false,
+  grid: null,
   mixer: structuredClone(PRESETS[0].mixer)
 };
+state.grid = gridFromGroove(state.groove, state.energy);
 
 // Audio runtime
 let liveCtx = null;
@@ -318,22 +474,22 @@ function degreeToChord(keyDef, degree) {
   };
 }
 
-// --- Duration & Bar Cap Logic ---
-function getBarDurationSec(bpm) {
-  return 4 * (60 / bpm);
+// --- Duration & Bar Cap Logic (honors 3/4 vs 4/4) ---
+function getBarDurationSec(bpm, grooveId = state.groove) {
+  return beatsPerBar(grooveId) * (60 / bpm);
 }
 
-function getClipDurationSec(bpm, bars, mode) {
-  const base = bars * getBarDurationSec(bpm);
+function getClipDurationSec(bpm, bars, mode, grooveId = state.groove) {
+  const base = bars * getBarDurationSec(bpm, grooveId);
   if (mode === "loop") return base;
   // One-shot adds a short resolving ring-out, capped cleanly at 30.0s
   return Math.min(30.0, base + 2.2);
 }
 
-function getMaxAllowedBars(bpm) {
-  const barSec = getBarDurationSec(bpm);
-  if (16 * barSec <= 30.0) return 16;
-  if (8 * barSec <= 30.0) return 8;
+function getMaxAllowedBars(bpm, grooveId = state.groove) {
+  const barSec = getBarDurationSec(bpm, grooveId);
+  if (16 * barSec <= 30.0 + 1e-9) return 16;
+  if (8 * barSec <= 30.0 + 1e-9) return 8;
   return 4;
 }
 
@@ -421,34 +577,52 @@ function createSeamlessAmbienceBuffer(ctx, totalSamples, type, seed) {
 }
 
 // --- Schedule Musical Arrangement into OfflineAudioContext ---
+function swingBeats(pos, feel) {
+  if (feel !== "swung") return pos;
+  const base = Math.floor(pos + 1e-6);
+  const frac = pos - base;
+  // 8th-note swing: off-beat 8ths move from 0.50 toward the triplet (0.64)
+  if (Math.abs(frac - 0.5) < 0.03) return base + 0.64;
+  // 16th-note swing: the "e" and "a" lean late
+  if (Math.abs(frac - 0.25) < 0.03) return base + 0.31;
+  if (Math.abs(frac - 0.75) < 0.03) return base + 0.80;
+  return pos;
+}
+
 function buildEvents(cfg) {
   const rng = mulberry32(cfg.seed * 7919 + 13);
   const keyDef = KEYS[cfg.key];
   const progs = keyDef.minor ? MINOR_PROGRESSIONS : MAJOR_PROGRESSIONS;
   const prog = progs[Math.floor(rng() * progs.length)];
+  const gdef = grooveDef(cfg.groove);
+  const bpb = gdef.beats; // 4 for 4/4, 3 for 3/4 waltz
   const beatSec = 60 / cfg.bpm;
-  const barSec = beatSec * 4;
+  const barSec = beatSec * bpb;
   const loopSec = cfg.bars * barSec;
+  const feel = cfg.feel || "straight";
+  const energy = cfg.energy || "balanced";
+  const eRank = energyRank(energy);
 
   const events = [];
   const jitter = (ms) => ((rng() * 2 - 1) * ms) / 1000;
-  const velVar = (base, spread = 0.1) => Math.max(0.15, Math.min(1.0, base + (rng() * 2 - 1) * spread));
+  const velVar = (base, spread = 0.1) => Math.max(0.12, Math.min(1.0, base + (rng() * 2 - 1) * spread));
 
-  // Helper to wrap negative start times on bar 1 beat 1 cleanly into loop end (or clamp to 0 in oneshot)
-  const addNote = (inst, note, time, dur, vel, pan = 0) => {
+  const addNote = (inst, note, time, dur, vel) => {
     let t = time;
     if (cfg.mode === "loop") {
-      if (t < 0) t += loopSec;
-      if (t >= loopSec) t -= loopSec;
-    } else {
-      if (t < 0) t = 0;
+      while (t < 0) t += loopSec;
+      while (t >= loopSec) t -= loopSec;
+    } else if (t < 0) {
+      t = 0;
     }
-    events.push({ inst, note, time: t, dur, vel, pan });
+    events.push({ inst, note, time: t, dur, vel });
   };
+  // Musical position helper: beat offset within bar, swing applied, humanized
+  const at = (barStart, beatPos, ms = 7) => barStart + swingBeats(beatPos, feel) * beatSec + jitter(ms);
 
-  // Pick slight pattern variations based on seed
   const strumVariant = Math.floor(rng() * 2);
   const banjoDensity = rng() > 0.45 ? "roll" : "melodic";
+  const style = gdef.guitar;
 
   for (let bar = 0; bar < cfg.bars; bar++) {
     const deg = prog[bar % prog.length];
@@ -456,30 +630,86 @@ function buildEvents(cfg) {
     const chord = degreeToChord(keyDef, deg);
     const nextChord = degreeToChord(keyDef, nextDeg);
     const barStart = bar * barSec;
+    const lastBeat = bpb - 1;
 
-    // 1. ACOUSTIC GUITAR
+    // ---------- 1. ACOUSTIC GUITAR ----------
     if (cfg.mixer.guitar.on && cfg.mixer.guitar.vol > 0) {
-      const useFingerpick =
-        cfg.guitarStyle === "fingerpick" ||
-        cfg.groove === "laid_back_brush";
+      const g = chord.guitar;
+      const strum = (beatPos, dir, vel) => {
+        const baseT = at(barStart, beatPos, 8);
+        const strings = dir === "D" ? g : g.slice(2).reverse();
+        const rollStep = dir === "D" ? 0.016 : 0.012;
+        strings.forEach((n, idx) => {
+          addNote("guitar", n, baseT + idx * rollStep, beatSec * (dir === "D" ? 1.1 : 0.7),
+            velVar(vel * (dir === "D" ? 1 - idx * 0.04 : 0.9), 0.06));
+        });
+      };
+      const pick = (beatPos, idx, vel, durBeats = 1.3) => {
+        addNote("guitar", g[idx], at(barStart, beatPos, 7), beatSec * durBeats, velVar(vel, 0.07));
+      };
 
-      if (useFingerpick) {
-        // Warm Travis-picking 8th-note arpeggio pattern
-        const g = chord.guitar;
+      if (bpb === 3) {
+        // Waltz: bass note on 1, light chord strums on 2 and 3
+        pick(0, 0, 0.66, 1.4);
+        if (eRank >= 1) pick(0.5, 2, 0.42, 0.8);
+        strum(1, "D", eRank === 0 ? 0.42 : 0.5);
+        strum(2, "D", eRank === 0 ? 0.40 : 0.48);
+        if (eRank === 2) { strum(1.5, "U", 0.34); strum(2.5, "U", 0.34); }
+      } else if (style === "fingerpick" || (cfg.guitarStyle === "fingerpick" && (style === "strum" || style === "fingerpick") && cfg.groove !== "driving_adventure" && cfg.groove !== "country_train" && cfg.groove !== "syncopated_pop" && cfg.groove !== "minimal_pulse")) {
         const pickSeq = [0, 3, 1, 4, 2, 3, 1, 4];
         for (let step = 0; step < 8; step++) {
-          const t = barStart + step * (beatSec * 0.5) + jitter(7);
-          const strIdx = pickSeq[step];
+          if (eRank === 0 && step % 2 === 1) continue;
           const isThumb = step % 2 === 0;
-          const v = velVar(isThumb ? 0.62 : 0.50, 0.08);
-          addNote("guitar", g[strIdx], t, beatSec * 1.45, v);
-          if (step === 0) {
-            // Subtle pinch on beat 1
-            addNote("guitar", g[4], t + 0.008, beatSec * 1.5, velVar(0.46, 0.06));
-          }
+          pick(step * 0.5, pickSeq[step], isThumb ? 0.62 : 0.50, 1.45);
+          if (step === 0) addNote("guitar", g[4], at(barStart, 0, 4) + 0.008, beatSec * 1.5, velVar(0.46, 0.06));
         }
+        if (eRank === 2) { pick(1.75, 4, 0.36, 0.5); pick(3.75, 3, 0.36, 0.5); }
+      } else if (style === "chuck") {
+        // Bluegrass chucks on the off-beats, bass notes on the beats
+        pick(0, 0, 0.64, 0.9);
+        strum(1, "D", 0.56);
+        pick(2, 1, 0.60, 0.9);
+        strum(3, "D", 0.58);
+        if (eRank >= 1) { strum(1.5, "U", 0.3); }
+        if (eRank === 2) { strum(0.5, "U", 0.28); strum(2.5, "U", 0.3); strum(3.5, "U", 0.28); }
+      } else if (style === "sustain") {
+        // Cinematic: slow ringing arpeggio
+        const seq = eRank === 0 ? [0, 2, 4] : [0, 2, 3, 4, 3, 2];
+        seq.forEach((idx, i) => pick((i * 4) / seq.length, idx, i === 0 ? 0.6 : 0.42, 2.0));
+      } else if (style === "shuffle") {
+        // Shuffle guitar: swung 8ths, low-high alternation
+        for (let s = 0; s < 8; s++) {
+          if (eRank === 0 && s % 2 === 1) continue;
+          if (s % 2 === 0) pick(s * 0.5, s % 4 === 0 ? 0 : 1, 0.6, 0.6);
+          else strum(s * 0.5, "U", 0.42);
+        }
+      } else if (style === "bossa") {
+        pick(0, 0, 0.6, 1.2);
+        strum(0.5, "D", 0.44);
+        strum(1.5, "U", 0.4);
+        pick(2, 1, 0.56, 1.0);
+        strum(2.5, "D", 0.44);
+        if (eRank >= 1) strum(3.5, "U", 0.4);
+        if (eRank === 2) strum(3, "D", 0.36);
+      } else if (style === "pop") {
+        strum(0, "D", 0.7);
+        strum(0.75, "U", 0.42);
+        strum(1.5, "U", 0.46);
+        strum(2, "D", 0.6);
+        strum(2.75, "U", 0.42);
+        strum(3.5, "D", 0.52);
+        if (eRank === 0) { /* keep */ }
+        if (eRank === 2) { strum(1, "D", 0.4); strum(3, "U", 0.38); }
+      } else if (style === "stab") {
+        // Hip-hop: short muted chord stabs, sparse and behind the beat
+        const stab = (beatPos, vel) => {
+          const t = at(barStart, beatPos, 6) + 0.012;
+          [g[2], g[3], g[4]].forEach((n, idx) => addNote("guitar", n, t + idx * 0.006, beatSec * 0.35, velVar(vel, 0.05)));
+        };
+        stab(0, 0.5);
+        if (eRank >= 1) stab(2.5, 0.42);
+        if (eRank === 2) stab(1.75, 0.34);
       } else {
-        // Natural acoustic strumming (downstrokes roll low->high, upstrokes roll high->low)
         const pattern =
           strumVariant === 0
             ? [
@@ -499,149 +729,194 @@ function buildEvents(cfg) {
                 { b: 3.5, dir: "U", vel: 0.44 }
               ];
         for (const st of pattern) {
-          const baseT = barStart + st.b * beatSec + jitter(8);
-          const strings = st.dir === "D" ? chord.guitar : chord.guitar.slice(2).reverse();
-          const rollStep = st.dir === "D" ? 0.015 : 0.011;
-          strings.forEach((n, idx) => {
-            addNote(
-              "guitar",
-              n,
-              baseT + idx * rollStep,
-              beatSec * 1.15,
-              velVar(st.vel * (st.dir === "D" ? 1 - idx * 0.04 : 0.92), 0.06)
-            );
-          });
+          if (eRank === 0 && st.dir === "U") continue;
+          strum(st.b, st.dir, st.vel);
         }
+        if (eRank === 2 && cfg.groove === "country_train") { strum(0.5, "U", 0.34); strum(2.5, "U", 0.36); }
       }
     }
 
-    // 2. WARM ACOUSTIC PIANO
+    // ---------- 2. WARM ACOUSTIC PIANO ----------
     if (cfg.mixer.piano.on && cfg.mixer.piano.vol > 0) {
       const p = chord.piano;
-      // Beat 1 warm rolled chord
-      p.forEach((n, idx) => {
-        addNote("piano", n, barStart + idx * 0.014 + jitter(6), beatSec * 2.2, velVar(0.56 - idx * 0.03, 0.06));
-      });
-      // Beat 3 gentle pulse
-      [p[0], p[2], p[3]].forEach((n, idx) => {
-        addNote("piano", n, barStart + 2.0 * beatSec + idx * 0.012 + jitter(7), beatSec * 1.6, velVar(0.46, 0.06));
-      });
-      // Tasteful melodic top note on beat 3.5 / 4 on even bars
-      if (bar % 2 === 1) {
-        const topNote = p[4] + (rng() > 0.5 ? 2 : 0);
-        addNote("piano", topNote, barStart + 3.5 * beatSec + jitter(6), beatSec * 0.85, velVar(0.44, 0.05));
+      const roll = (beatPos, notes, vel, durBeats, late = 0) => {
+        const t0 = at(barStart, beatPos, 6) + late;
+        notes.forEach((n, idx) => addNote("piano", n, t0 + idx * 0.013, beatSec * durBeats, velVar(vel - idx * 0.025, 0.05)));
+      };
+      if (bpb === 3) {
+        roll(0, p, 0.56, 1.6);
+        if (eRank >= 1) roll(1, [p[1], p[2], p[3]], 0.42, 0.8);
+        roll(2, [p[1], p[2], p[3]], 0.44, 0.8);
+      } else if (style === "stab") {
+        // Mellow hip-hop keys: laid-back chord on 1, syncopated answer
+        roll(0, p, 0.54, 1.6, 0.014);
+        if (eRank >= 1) roll(1.5, [p[2], p[3], p[4]], 0.42, 0.7, 0.014);
+        roll(2.5, [p[1], p[2], p[3]], 0.46, 1.0, 0.014);
+        if (eRank === 2 && bar % 2 === 1) roll(3.5, [p[4]], 0.38, 0.5, 0.012);
+      } else if (style === "sustain") {
+        roll(0, p, 0.56, 3.6);
+        if (eRank === 2) roll(2, [p[3], p[4]], 0.36, 1.6);
+      } else {
+        roll(0, p, 0.56, 2.2);
+        roll(2.0, [p[0], p[2], p[3]], 0.46, 1.6);
+        if (eRank >= 1 && bar % 2 === 1) {
+          const topNote = p[4] + (rng() > 0.5 ? 2 : 0);
+          addNote("piano", topNote, at(barStart, 3.5, 6), beatSec * 0.85, velVar(0.44, 0.05));
+        }
+        if (eRank === 2) roll(1.5, [p[2], p[3]], 0.34, 0.6);
+        if (eRank === 0) {
+          // sparse: drop nothing structural, handled by velocities
+        }
       }
     }
 
-    // 3. FOLK BANJO / ACOUSTIC PLUCK
+    // ---------- 3. FOLK BANJO ----------
     if (cfg.mixer.banjo.on && cfg.mixer.banjo.vol > 0) {
       const b = chord.banjo;
-      if (banjoDensity === "roll") {
-        // Forward-backward acoustic roll with breathing space
+      if (bpb === 3) {
+        const rollIdx = [0, 1, 2, 3, 2, 1];
+        for (let s = 0; s < 6; s++) {
+          if (eRank === 0 && s % 2 === 1) continue;
+          addNote("banjo", b[rollIdx[s]], at(barStart, s * 0.5, 7), beatSec * 0.6, velVar(s % 2 === 0 ? 0.56 : 0.42, 0.06));
+        }
+      } else if (style === "chuck") {
+        // Bluegrass roll, forward
+        const rollIdx = [0, 2, 3, 1, 2, 3, 1, 2];
+        for (let s = 0; s < 8; s++) {
+          if (eRank === 0 && s % 2 === 1) continue;
+          addNote("banjo", b[rollIdx[s]], at(barStart, s * 0.5, 6), beatSec * 0.5, velVar(s % 2 === 0 ? 0.58 : 0.44, 0.06));
+        }
+      } else if (banjoDensity === "roll") {
         const rollIdx = [0, 1, 2, 3, 2, 1, 3, 2];
         for (let step = 0; step < 8; step++) {
-          if (step === 4 && rng() > 0.65) continue; // natural breath
-          const t = barStart + step * (beatSec * 0.5) + jitter(7);
+          if (eRank === 0 && step % 2 === 1) continue;
+          if (step === 4 && eRank < 2 && rng() > 0.65) continue;
           const accent = step === 0 || step === 3 || step === 6 ? 0.58 : 0.42;
-          addNote("banjo", b[rollIdx[step]], t, beatSec * 0.65, velVar(accent, 0.07));
+          addNote("banjo", b[rollIdx[step]], at(barStart, step * 0.5, 7), beatSec * 0.65, velVar(accent, 0.07));
         }
       } else {
-        // Syncopated melodic folk pluck
-        const spots = [0.0, 0.75, 1.5, 2.0, 2.75, 3.5];
+        const spots = eRank === 0 ? [0.0, 1.5, 2.0, 3.5] : [0.0, 0.75, 1.5, 2.0, 2.75, 3.5];
         spots.forEach((sp, i) => {
           const note = i % 3 === 1 ? b[3] : b[i % b.length];
-          addNote("banjo", note, barStart + sp * beatSec + jitter(7), beatSec * 0.6, velVar(i === 0 ? 0.6 : 0.46, 0.07));
+          addNote("banjo", note, at(barStart, sp, 7), beatSec * 0.6, velVar(i === 0 ? 0.6 : 0.46, 0.07));
         });
       }
     }
 
-    // 4. ACOUSTIC UPRIGHT BASS
+    // ---------- 4. ACOUSTIC UPRIGHT BASS ----------
     if (cfg.mixer.bass.on && cfg.mixer.bass.vol > 0) {
-      addNote("bass", chord.bassRoot, barStart + jitter(5), beatSec * 1.4, velVar(0.78, 0.05));
-      if (cfg.groove === "driving_adventure" || cfg.groove === "folk_bounce") {
-        addNote("bass", chord.bassFifth, barStart + 1.5 * beatSec + jitter(6), beatSec * 0.7, velVar(0.62, 0.05));
-        addNote("bass", chord.bassRoot, barStart + 2.0 * beatSec + jitter(5), beatSec * 1.1, velVar(0.72, 0.05));
-        // Subtle passing tone into next bar
-        const approach = nextChord.bassRoot > chord.bassRoot ? nextChord.bassRoot - 2 : nextChord.bassRoot + 2;
-        addNote("bass", approach, barStart + 3.5 * beatSec + jitter(6), beatSec * 0.48, velVar(0.58, 0.05));
-      } else {
-        addNote("bass", chord.bassFifth, barStart + 2.0 * beatSec + jitter(6), beatSec * 1.35, velVar(0.68, 0.05));
-        if (bar % 2 === 1) {
-          addNote("bass", chord.bassRoot, barStart + 3.5 * beatSec + jitter(6), beatSec * 0.5, velVar(0.56, 0.05));
+      const bass = (beatPos, note, vel, durBeats) =>
+        addNote("bass", note, at(barStart, beatPos, 5), beatSec * durBeats, velVar(vel, 0.05));
+      const approach = nextChord.bassRoot === chord.bassRoot
+        ? chord.bassRoot + 2
+        : nextChord.bassRoot > chord.bassRoot ? nextChord.bassRoot - 1 : nextChord.bassRoot + 1;
+
+      if (bpb === 3) {
+        bass(0, chord.bassRoot, 0.78, 1.3);
+        if (eRank >= 1) bass(2, chord.bassFifth, 0.6, 0.9);
+        if (eRank === 2 && bar % 2 === 1) bass(2.5, approach, 0.5, 0.45);
+      } else if (cfg.groove === "bluegrass_boom_chuck" || cfg.groove === "country_train") {
+        // Alternating bass: root, fifth, root, fifth
+        bass(0, chord.bassRoot, 0.8, 0.9);
+        bass(1, chord.bassFifth, 0.66, 0.9);
+        bass(2, chord.bassRoot, 0.74, 0.9);
+        bass(3, eRank === 2 && bar % 2 === 1 ? approach : chord.bassFifth, 0.66, 0.9);
+      } else if (cfg.groove === "porch_blues_shuffle") {
+        // Shuffle walking bass in swung 8ths
+        const walk = [chord.bassRoot, chord.bassRoot + 4, chord.bassFifth, chord.bassRoot + 9];
+        for (let s = 0; s < 8; s++) {
+          if (eRank === 0 && s % 2 === 1) continue;
+          const n = s < 4 ? walk[Math.floor(s / 2) % 2 === 0 ? (s % 2) : 2 + (s % 2)] : walk[s % 4];
+          bass(s * 0.5, s === 7 && bar % 2 === 1 ? approach : n, s % 2 === 0 ? 0.72 : 0.56, 0.45);
         }
+      } else if (cfg.groove === "boom_bap") {
+        bass(0, chord.bassRoot, 0.82, 1.4);
+        if (eRank >= 1) bass(1.75, chord.bassRoot, 0.6, 0.6);
+        bass(2.5, chord.bassFifth, 0.7, 1.0);
+        if (eRank === 2) bass(3.75, approach, 0.52, 0.3);
+      } else if (cfg.groove === "trap_rap") {
+        // Long sustained low root with syncopated re-trigger
+        bass(0, chord.bassRoot, 0.86, 2.2);
+        bass(2.5, chord.bassRoot, 0.72, 1.2);
+        if (eRank >= 1) bass(3.5, chord.bassFifth, 0.58, 0.45);
+      } else if (cfg.groove === "half_time_cinematic") {
+        bass(0, chord.bassRoot, 0.8, 3.4);
+        if (eRank === 2) bass(2.5, chord.bassFifth, 0.5, 1.2);
+      } else if (cfg.groove === "bossa_latin") {
+        bass(0, chord.bassRoot, 0.76, 1.3);
+        bass(1.5, chord.bassFifth, 0.62, 0.6);
+        bass(2, chord.bassRoot, 0.7, 1.2);
+        if (eRank >= 1) bass(3.5, chord.bassFifth, 0.58, 0.45);
+      } else if (cfg.groove === "driving_adventure" || cfg.groove === "folk_bounce" || cfg.groove === "syncopated_pop") {
+        bass(0, chord.bassRoot, 0.78, 1.4);
+        if (eRank >= 1) bass(1.5, chord.bassFifth, 0.62, 0.7);
+        bass(2.0, chord.bassRoot, 0.72, 1.1);
+        if (eRank >= 1 && (bar % 2 === 1 || eRank === 2)) bass(3.5, approach, 0.58, 0.48);
+      } else {
+        bass(0, chord.bassRoot, 0.78, 1.4);
+        bass(2.0, chord.bassFifth, 0.68, 1.35);
+        if (eRank >= 1 && bar % 2 === 1) bass(3.5, chord.bassRoot, 0.56, 0.5);
       }
     }
 
-    // 5. ACOUSTIC / BRUSHED DRUMS
+    // ---------- 5. DRUMS (groove pattern or Custom Beat Grid) ----------
     if (cfg.mixer.drums.on && cfg.mixer.drums.vol > 0) {
-      const hit = (name, beatOffset, vel) => {
-        addNote("drums", name, barStart + beatOffset * beatSec + jitter(5), 1.5, velVar(vel, 0.05));
+      const steps = bpb * 4;
+      const hit = (sample, step, vel, subStepOffset = 0) => {
+        const beatPos = (step + subStepOffset) * 0.25;
+        // sub-step rolls are not swung (they're already fast subdivisions)
+        const t = subStepOffset
+          ? barStart + beatPos * beatSec + jitter(3)
+          : barStart + swingBeats(beatPos, feel) * beatSec + jitter(4);
+        addNote("drums", sample, t, 1.5, velVar(vel, 0.04));
       };
 
-      if (cfg.groove === "acoustic_strum") {
-        hit("kick", 0, 0.68);
-        hit("kick", 2.5, 0.52);
-        hit("rim", 1, 0.56);
-        hit("rim", 3, 0.60);
-        hit("brush_tap", 1, 0.34);
-        hit("brush_tap", 3, 0.36);
-        for (let s = 0; s < 8; s++) hit("shaker", s * 0.5, s % 2 === 0 ? 0.36 : 0.22);
-      } else if (cfg.groove === "driving_adventure") {
-        if (bar === 0) hit("crash", 0, 0.34);
-        hit("kick", 0, 0.78);
-        hit("kick", 1.5, 0.54);
-        hit("kick", 2.0, 0.68);
-        hit("snare", 1, 0.68);
-        hit("snare", 3, 0.72);
-        for (let s = 0; s < 8; s++) {
-          if (s === 7 && bar % 2 === 1) hit("hat_open", s * 0.5, 0.38);
-          else hit("hat_closed", s * 0.5, s % 2 === 0 ? 0.44 : 0.28);
+      if (cfg.customDrums && cfg.grid) {
+        for (const r of GRID_ROWS) {
+          const rowArr = cfg.grid[r.id] || [];
+          for (let s = 0; s < Math.min(steps, rowArr.length); s++) {
+            if (!rowArr[s]) continue;
+            const accent = s % 4 === 0 ? 0.78 : 0.6;
+            hit(customRowSample(r.id, cfg.groove), s, accent);
+          }
         }
-      } else if (cfg.groove === "laid_back_brush") {
-        hit("kick", 0, 0.56);
-        hit("kick", 2.5, 0.42);
-        hit("brush_swish", 1, 0.54);
-        hit("brush_swish", 3, 0.56);
-        hit("brush_tap", 0.5, 0.28);
-        hit("brush_tap", 2.0, 0.30);
-        hit("brush_tap", 3.5, 0.28);
-        for (let s = 0; s < 4; s++) hit("shaker", s, 0.22);
-      } else if (cfg.groove === "folk_bounce") {
-        hit("kick", 0, 0.74);
-        hit("kick", 2, 0.68);
-        hit("rim", 1, 0.60);
-        hit("rim", 3, 0.64);
-        hit("brush_tap", 1, 0.44);
-        hit("brush_tap", 3, 0.46);
-        for (let s = 0; s < 8; s++) hit("shaker", s * 0.5, s % 2 === 1 ? 0.40 : 0.26);
       } else {
-        // minimal_pulse — super clean under voiceover
-        hit("kick", 0, 0.60);
-        hit("rim", 2, 0.48);
-        for (let s = 0; s < 8; s++) hit("shaker", s * 0.5, s % 2 === 0 ? 0.32 : 0.18);
+        if (gdef.crashOnFirstBar && bar === 0) addNote("drums", "crash", barStart, 1.8, 0.34);
+        for (const h of activeDrumHits(cfg.groove, energy)) {
+          let sample = h.sample;
+          if (gdef.openHatEnd && sample === "hat_closed" && h.step === 14 && bar % 2 === 1) sample = "hat_open";
+          hit(sample, h.step, h.vel);
+        }
+        // Trap hi-hat rolls (32nd-note bursts) on full/balanced energy
+        if (gdef.trapRolls && eRank >= 1) {
+          const rollStep = bar % 2 === 1 ? 14 : 6;
+          const subs = eRank === 2 ? [0.25, 0.5, 0.75] : [0.5];
+          subs.forEach((o, i) => hit("hat_trap", rollStep, 0.26 + i * 0.04, o));
+          if (eRank === 2 && bar % 4 === 3) [0.25, 0.5, 0.75].forEach((o, i) => hit("hat_trap", 15, 0.24 + i * 0.05, o));
+        }
+        // Full energy fill on the last bar of every 4
+        if (eRank === 2 && bar % 4 === 3) {
+          const fillSample = gdef.kit === "hiphop" ? "snare_tight" : "snare";
+          hit(fillSample, steps - 2, 0.42);
+          hit(fillSample, steps - 1, 0.5);
+        }
       }
     }
   }
 
-  // One-Shot resolving tonic chord at bar N
+  // One-Shot resolving tonic chord at the end of the last bar
   if (cfg.mode === "oneshot") {
     const tonic = degreeToChord(keyDef, 0);
     const endT = loopSec;
     if (cfg.mixer.guitar.on && cfg.mixer.guitar.vol > 0) {
-      tonic.guitar.forEach((n, idx) => {
-        addNote("guitar", n, endT + idx * 0.022, 2.2, 0.68 - idx * 0.04);
-      });
+      tonic.guitar.forEach((n, idx) => addNote("guitar", n, endT + idx * 0.022, 2.2, 0.68 - idx * 0.04));
     }
     if (cfg.mixer.piano.on && cfg.mixer.piano.vol > 0) {
-      tonic.piano.forEach((n, idx) => {
-        addNote("piano", n, endT + idx * 0.018, 2.2, 0.56 - idx * 0.03);
-      });
+      tonic.piano.forEach((n, idx) => addNote("piano", n, endT + idx * 0.018, 2.2, 0.56 - idx * 0.03));
     }
-    if (cfg.mixer.bass.on && cfg.mixer.bass.vol > 0) {
-      addNote("bass", tonic.bassRoot, endT, 1.8, 0.74);
-    }
+    if (cfg.mixer.bass.on && cfg.mixer.bass.vol > 0) addNote("bass", tonic.bassRoot, endT, 1.8, 0.74);
     if (cfg.mixer.drums.on && cfg.mixer.drums.vol > 0) {
-      addNote("drums", "kick", endT, 0.8, 0.62);
+      addNote("drums", gdef.kit === "hiphop" ? "kick_punch" : "kick", endT, 0.8, 0.62);
       addNote("drums", "crash", endT, 1.8, 0.30);
     }
   }
@@ -1077,7 +1352,7 @@ function syncUI() {
   document.getElementById("ambienceType").value = state.ambienceType;
   document.getElementById("loopPreviewToggle").checked = state.loopPreview;
 
-  document.getElementById("durationBadge").textContent = `${dur.toFixed(1)}s · ${state.bars} bars`;
+  document.getElementById("durationBadge").textContent = `${dur.toFixed(1)}s · ${state.bars} bars · ${beatsPerBar(state.groove)}/4`;
   document.getElementById("barsDurationNote").textContent = `${dur.toFixed(1)}s`;
   document.getElementById("seedBadge").textContent = `Groove #${state.seed}`;
   document.getElementById("waveModeTag").textContent =
@@ -1111,6 +1386,22 @@ function syncUI() {
     state.mode === "loop"
       ? "Wraps reverb & note decay tails cleanly into bar 1 so repeating in CapCut, Premiere, or games has zero click or gap."
       : "Resolves on the tonic chord at the end with natural ring-out and a smooth fade.";
+
+  // Feel & Energy
+  document.querySelectorAll("#feelGroup .seg-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.feel === state.feel);
+  });
+  document.querySelectorAll("#energyGroup .seg-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.energy === state.energy);
+  });
+  const meter = beatsPerBar(state.groove);
+  const meterEl = document.getElementById("beatGridMeter");
+  if (meterEl) meterEl.textContent = `${meter}/4 · ${stepsPerBar(state.groove)} steps · ${grooveDef(state.groove).label}`;
+  const badge = document.getElementById("customBadge");
+  if (badge) badge.hidden = !state.customDrums;
+  const resetBtn = document.getElementById("resetGridBtn");
+  if (resetBtn) resetBtn.disabled = !state.customDrums;
+  renderBeatGrid();
 
   // Mixer rows
   for (const m of MIXER_META) {
@@ -1149,7 +1440,39 @@ function applyPreset(presetId) {
   state.guitarStyle = p.guitarStyle;
   state.ambienceType = p.ambienceType;
   state.mixer = structuredClone(p.mixer);
+  state.feel = grooveDef(state.groove).feel;
+  state.energy = "balanced";
+  resetCustomGrid();
   markDirty(true);
+}
+
+
+function resetCustomGrid() {
+  state.customDrums = false;
+  state.grid = gridFromGroove(state.groove, state.energy);
+}
+
+function renderBeatGrid() {
+  const host = document.getElementById("beatGrid");
+  if (!host) return;
+  const steps = stepsPerBar(state.groove);
+  if (!state.grid || state.grid.kick.length !== steps) {
+    if (!state.customDrums) state.grid = gridFromGroove(state.groove, state.energy);
+  }
+  host.style.setProperty("--steps", String(steps));
+  let html = '<span class="bg-corner"></span>';
+  for (let s = 0; s < steps; s++) {
+    const beat = s % 4 === 0;
+    html += `<span class="bg-step-label${beat ? " beat" : ""}">${beat ? s / 4 + 1 : "·"}</span>`;
+  }
+  for (const r of GRID_ROWS) {
+    html += `<span class="bg-row-label">${r.label}</span>`;
+    for (let s = 0; s < steps; s++) {
+      const on = !!(state.grid && state.grid[r.id] && state.grid[r.id][s]);
+      html += `<button type="button" class="bg-cell row-${r.id}${on ? " on" : ""}${s % 4 === 0 ? " beat-start" : ""}" data-row="${r.id}" data-step="${s}" aria-pressed="${on}" aria-label="${r.label} step ${s + 1}"></button>`;
+    }
+  }
+  host.innerHTML = html;
 }
 
 // --- Build Dynamic DOM ---
@@ -1206,6 +1529,40 @@ function initUI() {
 
   document.getElementById("grooveSelect").addEventListener("change", (e) => {
     state.groove = e.target.value;
+    state.feel = grooveDef(state.groove).feel;
+    resetCustomGrid();
+    markDirty(true);
+  });
+
+  document.getElementById("feelGroup").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.feel = btn.dataset.feel;
+    markDirty(true);
+  });
+
+  document.getElementById("energyGroup").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    state.energy = btn.dataset.energy;
+    if (!state.customDrums) state.grid = gridFromGroove(state.groove, state.energy);
+    markDirty(true);
+  });
+
+  document.getElementById("beatGrid").addEventListener("click", (e) => {
+    const cell = e.target.closest(".bg-cell");
+    if (!cell) return;
+    const row = cell.dataset.row;
+    const step = Number(cell.dataset.step);
+    if (!state.grid) state.grid = gridFromGroove(state.groove, state.energy);
+    state.grid[row][step] = !state.grid[row][step];
+    state.customDrums = true;
+    if (!state.mixer.drums.on) state.mixer.drums.on = true;
+    markDirty(true);
+  });
+
+  document.getElementById("resetGridBtn").addEventListener("click", () => {
+    resetCustomGrid();
     markDirty(true);
   });
 
@@ -1280,6 +1637,24 @@ function initUI() {
 
 // Expose read-only verification helper
 window.__SG_TEST__ = {
+  setGroove: (grooveId, opts = {}) => {
+    state.groove = grooveId;
+    state.feel = opts.feel || grooveDef(grooveId).feel;
+    if (opts.energy) state.energy = opts.energy;
+    if (opts.bpm) state.bpm = opts.bpm;
+    if (opts.bars) state.bars = opts.bars;
+    if (opts.mode) state.mode = opts.mode;
+    resetCustomGrid();
+    markDirty(false);
+  },
+  toggleCell: (row, step) => {
+    state.grid[row][step] = !state.grid[row][step];
+    state.customDrums = true;
+    markDirty(false);
+  },
+  getState: () => ({ groove: state.groove, feel: state.feel, energy: state.energy, customDrums: state.customDrums, beats: beatsPerBar(state.groove), grid: state.grid, bpm: state.bpm, bars: state.bars }),
+  grooveCount: () => Object.keys(GROOVES).length,
+  presetCount: () => PRESETS.length,
   renderAndInspect: async (presetId) => {
     if (presetId) applyPreset(presetId);
     const buf = await renderClip();
@@ -1300,6 +1675,12 @@ window.__SG_TEST__ = {
     const wav = encodeWav(buf);
     return {
       presetId: state.presetId,
+      groove: state.groove,
+      feel: state.feel,
+      energy: state.energy,
+      customDrums: state.customDrums,
+      beatsPerBar: beatsPerBar(state.groove),
+      expectedLoopSec: state.bars * beatsPerBar(state.groove) * 60 / state.bpm,
       mode: state.mode,
       bpm: state.bpm,
       bars: state.bars,

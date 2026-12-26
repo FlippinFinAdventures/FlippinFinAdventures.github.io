@@ -123,9 +123,38 @@
                 <option value="laid_back_brush">Laid-Back Brush</option>
                 <option value="folk_bounce">Folk Bounce</option>
                 <option value="minimal_pulse">Minimal Pulse</option>
+                <option value="country_train">Country Train</option>
+                <option value="waltz_campfire">3/4 Campfire Waltz</option>
+                <option value="bluegrass_boom_chuck">Bluegrass Boom-Chuck</option>
+                <option value="half_time_cinematic">Half-Time Cinematic</option>
+                <option value="porch_blues_shuffle">Porch Blues Shuffle</option>
+                <option value="bossa_latin">Bossa / Acoustic Latin</option>
+                <option value="syncopated_pop">Upbeat Syncopated Pop</option>
+                <option value="boom_bap">90s Boom-Bap Hip-Hop</option>
+                <option value="trap_rap">Modern Rap / Trap</option>
               </select>
             </div>
           </div>
+
+
+          <div class="ctrl-group ctrl-row-2">
+            <div>
+              <div class="ctrl-label"><span>Feel</span></div>
+              <div class="seg-group" id="feelGroup" role="group" aria-label="Feel">
+                <button type="button" class="seg-btn active" data-feel="straight">Straight</button>
+                <button type="button" class="seg-btn" data-feel="swung">Swung</button>
+              </div>
+            </div>
+            <div>
+              <div class="ctrl-label"><span>Energy</span></div>
+              <div class="seg-group" id="energyGroup" role="group" aria-label="Energy">
+                <button type="button" class="seg-btn" data-energy="sparse">Sparse</button>
+                <button type="button" class="seg-btn active" data-energy="balanced">Balanced</button>
+                <button type="button" class="seg-btn" data-energy="full">Full</button>
+              </div>
+            </div>
+          </div>
+          <p class="ctrl-hint feel-hint">Swung delays the off-beats for a relaxed shuffle. Energy scales how busy the rhythm, strums, and fills are.</p>
 
           <div class="ctrl-group">
             <div class="ctrl-label">
@@ -167,6 +196,25 @@
           </div>
         </section>
       </div>
+
+
+      <!-- Optional Custom Beat Grid (collapsed by default) -->
+      <details class="panel beat-grid-panel" id="beatGridPanel">
+        <summary class="beat-grid-summary">
+          <span class="beat-grid-title">Custom Beat Grid <small>(Optional)</small></span>
+          <span class="custom-badge" id="customBadge" hidden>Custom</span>
+          <span class="beat-grid-meter" id="beatGridMeter">4/4 · 16 steps</span>
+        </summary>
+        <div class="beat-grid-body">
+          <div class="beat-grid-toolbar">
+            <p class="ctrl-hint">Tap cells to turn drum hits on or off. Editing switches the drum layer to your custom pattern; switching grooves reloads the grid.</p>
+            <button type="button" class="sg-btn sg-btn-secondary sg-btn-small" id="resetGridBtn">Reset to Groove</button>
+          </div>
+          <div class="beat-grid-scroll">
+            <div class="beat-grid" id="beatGrid" role="group" aria-label="Custom beat grid"></div>
+          </div>
+        </div>
+      </details>
 
       <aside class="sg-note">
         <div>
