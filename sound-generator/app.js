@@ -270,7 +270,7 @@ function activeDrumHits(grooveId, energy) {
   for (const [row, step, vel, sample, minE] of g.drums) {
     if (minE > rank) continue;
     if (energy === "sparse" && minE === 0 && row === "hat" && step % 4 !== 0 && g.kit !== "hiphop") continue;
-    const k = row + ":" + step;
+    const k = row + ":" + step + ":" + sample; // keep layered hits (e.g. clap + snare) 
     const prev = map.get(k);
     if (!prev || vel > prev.vel) map.set(k, { row, step, vel, sample });
   }
@@ -577,6 +577,333 @@ function createSeamlessAmbienceBuffer(ctx, totalSamples, type, seed) {
 }
 
 // --- Schedule Musical Arrangement into OfflineAudioContext ---
+function buildEventsV1(cfg) {
+  const rng = mulberry32(cfg.seed * 7919 + 13);
+  const keyDef = KEYS[cfg.key];
+  const progs = keyDef.minor ? MINOR_PROGRESSIONS : MAJOR_PROGRESSIONS;
+  const prog = progs[Math.floor(rng() * progs.length)];
+  const beatSec = 60 / cfg.bpm;
+  const barSec = beatSec * 4;
+  const loopSec = cfg.bars * barSec;
+
+  const events = [];
+  const jitter = (ms) => ((rng() * 2 - 1) * ms) / 1000;
+  const velVar = (base, spread = 0.1) => Math.max(0.15, Math.min(1.0, base + (rng() * 2 - 1) * spread));
+
+  // Helper to wrap negative start times on bar 1 beat 1 cleanly into loop end (or clamp to 0 in oneshot)
+  const addNote = (inst, note, time, dur, vel, pan = 0) => {
+    let t = time;
+    if (cfg.mode === "loop") {
+      if (t < 0) t += loopSec;
+      if (t >= loopSec) t -= loopSec;
+    } else {
+      if (t < 0) t = 0;
+    }
+    events.push({ inst, note, time: t, dur, vel, pan });
+  };
+
+  // Pick slight pattern variations based on seed
+  const strumVariant = Math.floor(rng() * 2);
+  const banjoDensity = rng() > 0.45 ? "roll" : "melodic";
+
+  for (let bar = 0; bar < cfg.bars; bar++) {
+    const deg = prog[bar % prog.length];
+    const nextDeg = prog[(bar + 1) % prog.length];
+    const chord = degreeToChord(keyDef, deg);
+    const nextChord = degreeToChord(keyDef, nextDeg);
+    const barStart = bar * barSec;
+
+    // 1. ACOUSTIC GUITAR
+    if (cfg.mixer.guitar.on && cfg.mixer.guitar.vol > 0) {
+      const useFingerpick =
+        cfg.guitarStyle === "fingerpick" ||
+        cfg.groove === "laid_back_brush";
+
+      if (useFingerpick) {
+        // Warm Travis-picking 8th-note arpeggio pattern
+        const g = chord.guitar;
+        const pickSeq = [0, 3, 1, 4, 2, 3, 1, 4];
+        for (let step = 0; step < 8; step++) {
+          const t = barStart + step * (beatSec * 0.5) + jitter(7);
+          const strIdx = pickSeq[step];
+          const isThumb = step % 2 === 0;
+          const v = velVar(isThumb ? 0.62 : 0.50, 0.08);
+          addNote("guitar", g[strIdx], t, beatSec * 1.45, v);
+          if (step === 0) {
+            // Subtle pinch on beat 1
+            addNote("guitar", g[4], t + 0.008, beatSec * 1.5, velVar(0.46, 0.06));
+          }
+        }
+      } else {
+        // Natural acoustic strumming (downstrokes roll low->high, upstrokes roll high->low)
+        const pattern =
+          strumVariant === 0
+            ? [
+                { b: 0.0, dir: "D", vel: 0.72 },
+                { b: 1.0, dir: "D", vel: 0.52 },
+                { b: 1.5, dir: "U", vel: 0.44 },
+                { b: 2.5, dir: "U", vel: 0.48 },
+                { b: 3.0, dir: "D", vel: 0.60 },
+                { b: 3.5, dir: "U", vel: 0.42 }
+              ]
+            : [
+                { b: 0.0, dir: "D", vel: 0.74 },
+                { b: 0.5, dir: "U", vel: 0.36 },
+                { b: 1.5, dir: "U", vel: 0.46 },
+                { b: 2.0, dir: "D", vel: 0.62 },
+                { b: 3.0, dir: "D", vel: 0.56 },
+                { b: 3.5, dir: "U", vel: 0.44 }
+              ];
+        for (const st of pattern) {
+          const baseT = barStart + st.b * beatSec + jitter(8);
+          const strings = st.dir === "D" ? chord.guitar : chord.guitar.slice(2).reverse();
+          const rollStep = st.dir === "D" ? 0.015 : 0.011;
+          strings.forEach((n, idx) => {
+            addNote(
+              "guitar",
+              n,
+              baseT + idx * rollStep,
+              beatSec * 1.15,
+              velVar(st.vel * (st.dir === "D" ? 1 - idx * 0.04 : 0.92), 0.06)
+            );
+          });
+        }
+      }
+    }
+
+    // 2. WARM ACOUSTIC PIANO
+    if (cfg.mixer.piano.on && cfg.mixer.piano.vol > 0) {
+      const p = chord.piano;
+      // Beat 1 warm rolled chord
+      p.forEach((n, idx) => {
+        addNote("piano", n, barStart + idx * 0.014 + jitter(6), beatSec * 2.2, velVar(0.56 - idx * 0.03, 0.06));
+      });
+      // Beat 3 gentle pulse
+      [p[0], p[2], p[3]].forEach((n, idx) => {
+        addNote("piano", n, barStart + 2.0 * beatSec + idx * 0.012 + jitter(7), beatSec * 1.6, velVar(0.46, 0.06));
+      });
+      // Tasteful melodic top note on beat 3.5 / 4 on even bars
+      if (bar % 2 === 1) {
+        const topNote = p[4] + (rng() > 0.5 ? 2 : 0);
+        addNote("piano", topNote, barStart + 3.5 * beatSec + jitter(6), beatSec * 0.85, velVar(0.44, 0.05));
+      }
+    }
+
+    // 3. FOLK BANJO / ACOUSTIC PLUCK
+    if (cfg.mixer.banjo.on && cfg.mixer.banjo.vol > 0) {
+      const b = chord.banjo;
+      if (banjoDensity === "roll") {
+        // Forward-backward acoustic roll with breathing space
+        const rollIdx = [0, 1, 2, 3, 2, 1, 3, 2];
+        for (let step = 0; step < 8; step++) {
+          if (step === 4 && rng() > 0.65) continue; // natural breath
+          const t = barStart + step * (beatSec * 0.5) + jitter(7);
+          const accent = step === 0 || step === 3 || step === 6 ? 0.58 : 0.42;
+          addNote("banjo", b[rollIdx[step]], t, beatSec * 0.65, velVar(accent, 0.07));
+        }
+      } else {
+        // Syncopated melodic folk pluck
+        const spots = [0.0, 0.75, 1.5, 2.0, 2.75, 3.5];
+        spots.forEach((sp, i) => {
+          const note = i % 3 === 1 ? b[3] : b[i % b.length];
+          addNote("banjo", note, barStart + sp * beatSec + jitter(7), beatSec * 0.6, velVar(i === 0 ? 0.6 : 0.46, 0.07));
+        });
+      }
+    }
+
+    // 4. ACOUSTIC UPRIGHT BASS
+    if (cfg.mixer.bass.on && cfg.mixer.bass.vol > 0) {
+      addNote("bass", chord.bassRoot, barStart + jitter(5), beatSec * 1.4, velVar(0.78, 0.05));
+      if (cfg.groove === "driving_adventure" || cfg.groove === "folk_bounce") {
+        addNote("bass", chord.bassFifth, barStart + 1.5 * beatSec + jitter(6), beatSec * 0.7, velVar(0.62, 0.05));
+        addNote("bass", chord.bassRoot, barStart + 2.0 * beatSec + jitter(5), beatSec * 1.1, velVar(0.72, 0.05));
+        // Subtle passing tone into next bar
+        const approach = nextChord.bassRoot > chord.bassRoot ? nextChord.bassRoot - 2 : nextChord.bassRoot + 2;
+        addNote("bass", approach, barStart + 3.5 * beatSec + jitter(6), beatSec * 0.48, velVar(0.58, 0.05));
+      } else {
+        addNote("bass", chord.bassFifth, barStart + 2.0 * beatSec + jitter(6), beatSec * 1.35, velVar(0.68, 0.05));
+        if (bar % 2 === 1) {
+          addNote("bass", chord.bassRoot, barStart + 3.5 * beatSec + jitter(6), beatSec * 0.5, velVar(0.56, 0.05));
+        }
+      }
+    }
+
+    // 5. ACOUSTIC / BRUSHED DRUMS
+    if (cfg.mixer.drums.on && cfg.mixer.drums.vol > 0) {
+      const hit = (name, beatOffset, vel) => {
+        addNote("drums", name, barStart + beatOffset * beatSec + jitter(5), 1.5, velVar(vel, 0.05));
+      };
+
+      if (cfg.groove === "acoustic_strum") {
+        hit("kick", 0, 0.68);
+        hit("kick", 2.5, 0.52);
+        hit("rim", 1, 0.56);
+        hit("rim", 3, 0.60);
+        hit("brush_tap", 1, 0.34);
+        hit("brush_tap", 3, 0.36);
+        for (let s = 0; s < 8; s++) hit("shaker", s * 0.5, s % 2 === 0 ? 0.36 : 0.22);
+      } else if (cfg.groove === "driving_adventure") {
+        if (bar === 0) hit("crash", 0, 0.34);
+        hit("kick", 0, 0.78);
+        hit("kick", 1.5, 0.54);
+        hit("kick", 2.0, 0.68);
+        hit("snare", 1, 0.68);
+        hit("snare", 3, 0.72);
+        for (let s = 0; s < 8; s++) {
+          if (s === 7 && bar % 2 === 1) hit("hat_open", s * 0.5, 0.38);
+          else hit("hat_closed", s * 0.5, s % 2 === 0 ? 0.44 : 0.28);
+        }
+      } else if (cfg.groove === "laid_back_brush") {
+        hit("kick", 0, 0.56);
+        hit("kick", 2.5, 0.42);
+        hit("brush_swish", 1, 0.54);
+        hit("brush_swish", 3, 0.56);
+        hit("brush_tap", 0.5, 0.28);
+        hit("brush_tap", 2.0, 0.30);
+        hit("brush_tap", 3.5, 0.28);
+        for (let s = 0; s < 4; s++) hit("shaker", s, 0.22);
+      } else if (cfg.groove === "folk_bounce") {
+        hit("kick", 0, 0.74);
+        hit("kick", 2, 0.68);
+        hit("rim", 1, 0.60);
+        hit("rim", 3, 0.64);
+        hit("brush_tap", 1, 0.44);
+        hit("brush_tap", 3, 0.46);
+        for (let s = 0; s < 8; s++) hit("shaker", s * 0.5, s % 2 === 1 ? 0.40 : 0.26);
+      } else {
+        // minimal_pulse — super clean under voiceover
+        hit("kick", 0, 0.60);
+        hit("rim", 2, 0.48);
+        for (let s = 0; s < 8; s++) hit("shaker", s * 0.5, s % 2 === 0 ? 0.32 : 0.18);
+      }
+    }
+  }
+
+  // One-Shot resolving tonic chord at bar N
+  if (cfg.mode === "oneshot") {
+    const tonic = degreeToChord(keyDef, 0);
+    const endT = loopSec;
+    if (cfg.mixer.guitar.on && cfg.mixer.guitar.vol > 0) {
+      tonic.guitar.forEach((n, idx) => {
+        addNote("guitar", n, endT + idx * 0.022, 2.2, 0.68 - idx * 0.04);
+      });
+    }
+    if (cfg.mixer.piano.on && cfg.mixer.piano.vol > 0) {
+      tonic.piano.forEach((n, idx) => {
+        addNote("piano", n, endT + idx * 0.018, 2.2, 0.56 - idx * 0.03);
+      });
+    }
+    if (cfg.mixer.bass.on && cfg.mixer.bass.vol > 0) {
+      addNote("bass", tonic.bassRoot, endT, 1.8, 0.74);
+    }
+    if (cfg.mixer.drums.on && cfg.mixer.drums.vol > 0) {
+      addNote("drums", "kick", endT, 0.8, 0.62);
+      addNote("drums", "crash", endT, 1.8, 0.30);
+    }
+  }
+
+  return events;
+}
+
+const V1_GROOVES = new Set(["acoustic_strum", "driving_adventure", "laid_back_brush", "folk_bounce", "minimal_pulse"]);
+
+// Shift an already-scheduled event later when it sits on a swung off-beat.
+function applySwingToEvents(events, cfg) {
+  if ((cfg.feel || "straight") !== "swung") return events;
+  const beatSec = 60 / cfg.bpm;
+  const barSec = beatSec * beatsPerBar(cfg.groove);
+  const loopSec = cfg.bars * barSec;
+  for (const ev of events) {
+    // Events that wrapped from a negative jitter land near the loop end; un-wrap for analysis.
+    let t = ev.time;
+    const wrapped = cfg.mode === "loop" && t > loopSec - 0.05;
+    if (wrapped) t -= loopSec;
+    const pos = t / beatSec;
+    const nearest = Math.round(pos * 4) / 4; // nearest 16th
+    if (Math.abs(pos - nearest) > 0.06) continue; // strum-roll offsets etc. keep their relative placement
+    const swung = swingBeats(nearest, "swung");
+    let nt = t + (swung - nearest) * beatSec;
+    if (cfg.mode === "loop") {
+      while (nt < 0) nt += loopSec;
+      while (nt >= loopSec) nt -= loopSec;
+    } else if (nt < 0) nt = 0;
+    ev.time = nt;
+  }
+  return events;
+}
+
+// Energy on the classic v1 grooves: Balanced keeps v1 exactly; Sparse thins soft percussion
+// and off-beat finger notes; Full adds light 16th-note percussion.
+function applyEnergyToV1Events(events, cfg) {
+  const energy = cfg.energy || "balanced";
+  if (energy === "balanced") return events;
+  const beatSec = 60 / cfg.bpm;
+  const barSec = beatSec * 4;
+  const loopSec = cfg.bars * barSec;
+  if (energy === "sparse") {
+    return events.filter((ev) => {
+      if (ev.inst === "drums" && ev.vel < 0.3 && ev.note !== "crash") return false;
+      return true;
+    });
+  }
+  // full
+  const rng = mulberry32(cfg.seed * 104729 + 7);
+  const extra = [];
+  const kit = grooveDef(cfg.groove).kit;
+  for (let bar = 0; bar < cfg.bars; bar++) {
+    for (const s of [1, 3, 5, 7, 9, 11, 13, 15]) {
+      let t = bar * barSec + s * 0.25 * beatSec + ((rng() * 2 - 1) * 4) / 1000;
+      if (cfg.mode === "loop" && t < 0) t += loopSec;
+      extra.push({ inst: "drums", note: "shaker", time: t, dur: 1.5, vel: 0.16 + rng() * 0.05 });
+    }
+  }
+  return events.concat(extra);
+}
+
+// Custom Beat Grid drums: replaces only the drum layer, with accents and micro-timing.
+function scheduleCustomGridDrums(cfg) {
+  const rng = mulberry32(cfg.seed * 31337 + 99);
+  const bpb = beatsPerBar(cfg.groove);
+  const beatSec = 60 / cfg.bpm;
+  const barSec = beatSec * bpb;
+  const loopSec = cfg.bars * barSec;
+  const steps = bpb * 4;
+  const out = [];
+  for (let bar = 0; bar < cfg.bars; bar++) {
+    for (const r of GRID_ROWS) {
+      const rowArr = (cfg.grid && cfg.grid[r.id]) || [];
+      for (let s = 0; s < Math.min(steps, rowArr.length); s++) {
+        if (!rowArr[s]) continue;
+        let vel = s % 4 === 0 ? 0.76 : s % 2 === 0 ? 0.58 : 0.44;
+        if (r.id === "hat" || r.id === "shaker") vel *= 0.72;
+        vel = Math.max(0.12, Math.min(1, vel + (rng() * 2 - 1) * 0.05));
+        const beatPos = swingBeats(s * 0.25, cfg.feel || "straight");
+        let t = bar * barSec + beatPos * beatSec + ((rng() * 2 - 1) * 5) / 1000;
+        if (cfg.mode === "loop") {
+          while (t < 0) t += loopSec;
+          while (t >= loopSec) t -= loopSec;
+        } else if (t < 0) t = 0;
+        out.push({ inst: "drums", note: customRowSample(r.id, cfg.groove), time: t, dur: 1.5, vel });
+      }
+    }
+  }
+  return out;
+}
+
+function buildEvents(cfg) {
+  if (!V1_GROOVES.has(cfg.groove)) return buildEventsExpanded(cfg);
+  let events = buildEventsV1(cfg);
+  if (cfg.customDrums && cfg.grid && cfg.mixer.drums.on && cfg.mixer.drums.vol > 0) {
+    const ending = cfg.mode === "oneshot" ? cfg.bars * 4 * (60 / cfg.bpm) : Infinity;
+    events = events.filter((ev) => ev.inst !== "drums" || ev.time >= ending - 1e-6);
+    events = events.concat(scheduleCustomGridDrums(cfg));
+  }
+  events = applyEnergyToV1Events(events, cfg);
+  events = applySwingToEvents(events, cfg);
+  return events;
+}
+
+
 function swingBeats(pos, feel) {
   if (feel !== "swung") return pos;
   const base = Math.floor(pos + 1e-6);
@@ -589,7 +916,7 @@ function swingBeats(pos, feel) {
   return pos;
 }
 
-function buildEvents(cfg) {
+function buildEventsExpanded(cfg) {
   const rng = mulberry32(cfg.seed * 7919 + 13);
   const keyDef = KEYS[cfg.key];
   const progs = keyDef.minor ? MINOR_PROGRESSIONS : MAJOR_PROGRESSIONS;
@@ -638,9 +965,9 @@ function buildEvents(cfg) {
       const strum = (beatPos, dir, vel) => {
         const baseT = at(barStart, beatPos, 8);
         const strings = dir === "D" ? g : g.slice(2).reverse();
-        const rollStep = dir === "D" ? 0.016 : 0.012;
+        const rollStep = dir === "D" ? 0.015 : 0.011;
         strings.forEach((n, idx) => {
-          addNote("guitar", n, baseT + idx * rollStep, beatSec * (dir === "D" ? 1.1 : 0.7),
+          addNote("guitar", n, baseT + idx * rollStep, beatSec * 1.15,
             velVar(vel * (dir === "D" ? 1 - idx * 0.04 : 0.9), 0.06));
         });
       };
