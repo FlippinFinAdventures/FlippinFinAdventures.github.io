@@ -75,13 +75,13 @@ Bing Webmaster Tools can **import** a site directly from Google Search Console. 
 
 It's tempting to add every profile to Search Console. Don't. Register the domain you actually control, like `flippinfinadventures.com`. Skip Instagram, X, and YouTube profile pages: search engines already crawl those big platforms on their own, and you can't prove domain ownership for a site you don't own, so verification would fail anyway. Your profiles still help, because links from them to your site are one more path for crawlers to follow.
 
-### Privacy for a pseudonymous creator brand
+### Keep brand accounts separate and private
 
-We keep the Flippin Fin Adventures brand separate from our personal identities, so it was fair to ask whether registering with Google or Microsoft would expose anything.
+Using a dedicated brand Google account, separate from your personal accounts, keeps your channel and brand tools cleanly organized and private. It is also worth knowing what registering with Google or Microsoft does and does not share:
 
 - **Search Console and Webmaster Tools are private dashboards.** Only the signed-in account (and anyone it deliberately grants access) can see them. Nothing from them appears on the website or in search results.
-- **The DNS TXT record is a random verification code**, not a name or an identity link. Anyone can look up a domain's public DNS records, but all they'll see is a verification string.
-- **Use a dedicated brand Google account** whose display name is your persona name (for us, Rich Fisch) rather than a personal account. If the brand account's profile still shows a personal name, change the display name in the Google account's personal info settings. That keeps personal details cleanly separated from the brand, even inside private tools.
+- **The DNS TXT record is a random verification code**, not a name or account detail. Anyone can look up a domain's public DNS records, but all they'll see is a verification string.
+- **Use a dedicated brand Google account** rather than a personal account, and set its display name to your brand name. That keeps your brand tools neatly organized and separate from personal accounts, even inside private dashboards.
 
 ### Turn a one-time fix into a standing checklist
 
