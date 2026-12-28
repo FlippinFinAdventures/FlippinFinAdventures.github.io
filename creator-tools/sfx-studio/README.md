@@ -2,8 +2,8 @@
 
 Generate and download free, monetization-safe sound effects, transitions, risers, impacts, UI pops, outdoor foley, and layered stingers as 16-bit or 24-bit 48 kHz stereo WAVs — 100% in your browser.
 
-- **Live Tool:** https://flippinfinadventures.com/sfx-studio/
-- **Creator Tools Hub:** https://flippinfinadventures.com/#tools
+- **Live Tool:** https://flippinfinadventures.com/creator-tools/sfx-studio/
+- **Creator Tools Hub:** https://flippinfinadventures.com/creator-tools/
 
 ## Features
 - **21 Sounds across 5 Categories:** Transitions (Whoosh, Quick Swoosh, Reverse Swell), Risers & Drops (Tension Riser, Sub Bass Drop, Tape Stop), Hits & Impacts (Cinematic Boom, Punchy Hit, Metallic Stinger), UI Pops (Bubble Pop, Camera/UI Click, Bright Ding), and Outdoor Foley (Water Splash, Bobber Plop, Fishing Reel Zip, Line Drag Ratchet, Campfire Crackle, Mountain Wind Gust, Trail Footsteps, American Robin, Alpine Ice Crack).

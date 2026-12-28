@@ -6,7 +6,7 @@ Building a polished static web tool is only half the job. A search engine still 
 
 ## Why "Just Publish It" Isn't Enough
 
-Search engines find pages by crawling: automated programs follow links and read files to learn what exists on a site. For a small, new site, there may be very few outside links pointing in, and a brand-new page like `/sound-generator/` might not be linked from many places yet. Crawlers can also struggle to tell what a page *is*. A page title that only says the product name doesn't tell anyone that it's a free music loop generator.
+Search engines find pages by crawling: automated programs follow links and read files to learn what exists on a site. For a small, new site, there may be very few outside links pointing in, and a brand-new page like `/creator-tools/sound-generator/` might not be linked from many places yet. Crawlers can also struggle to tell what a page *is*. A page title that only says the product name doesn't tell anyone that it's a free music loop generator.
 
 None of this means the tool is bad. It means the tool hasn't introduced itself. The fix is a handful of small, standard files and tags that speak the crawler's language, plus a one-time registration that tells the major search engines, "This site exists, and here's the list of pages."
 
@@ -29,7 +29,7 @@ Sitemap: https://flippinfinadventures.com/sitemap.xml
 
 ### 2. `sitemap.xml`: the table of contents
 
-A sitemap is a machine-readable list of the pages you want search engines to know about. Ours initially listed **8 URLs**: the home page, `/links/`, the `/games/` hub, the four live games (Fin's Fly Box, Backcountry Ready, Track & Sign, and Fin's Ice Toss), and `/sound-generator/`. Each entry carries a `lastmod` date so crawlers can see when a page last changed.
+A sitemap is a machine-readable list of the pages you want search engines to know about. Ours initially listed **8 URLs**: the home page, `/links/`, the `/games/` hub, the four live games (Fin's Fly Box, Backcountry Ready, Track & Sign, and Fin's Ice Toss), and `/creator-tools/sound-generator/`. Each entry carries a `lastmod` date so crawlers can see when a page last changed.
 
 The practical benefit: when we add a new Creator Tool or game, we add its URL to the sitemap, and search engines have one reliable place to find it.
 
@@ -40,7 +40,7 @@ The `<title>` tag is usually the clickable headline in search results, and the m
 - **Title:** "Free Royalty-Free Music Loop Generator | Flippin Fin Adventures"
 - **Description:** "Create and download free, royalty-free acoustic background music clips up to 30 seconds with seamless looping — built 100% in your browser."
 
-The page also sets a canonical link (`https://flippinfinadventures.com/sound-generator/`) so search engines know the one official address for it, plus Open Graph and Twitter card tags so shared links show a proper title, description, and preview image.
+The page also sets a canonical link (`https://flippinfinadventures.com/creator-tools/sound-generator/`) so search engines know the one official address for it, plus Open Graph and Twitter card tags so shared links show a proper title, description, and preview image.
 
 ### 4. `WebApplication` JSON-LD structured data
 
@@ -104,6 +104,6 @@ Later, we'll check back in both dashboards:
 
 - **Indexing reports** (Search Console's Pages report and Bing's equivalent) show which URLs are indexed and flag any that were skipped, with the reason.
 - **Search performance reports** show the queries people typed, plus impressions, clicks, and average position. That's the real feedback on whether titles and descriptions match what people search for.
-- **URL inspection** lets us check a single page, like `/sound-generator/`, and request indexing if it hasn't been picked up.
+- **URL inspection** lets us check a single page, like `/creator-tools/sound-generator/`, and request indexing if it hasn't been picked up.
 
 For now, the foundation is live, both search engines have been told the site exists, and every future tool and game starts from the same checklist. Building something great still comes first. Making sure it can be found is what lets people enjoy it.

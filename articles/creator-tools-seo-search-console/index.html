@@ -79,7 +79,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="/">Home</a>
         <a href="/games/">Games</a>
-        <a href="/sound-generator/">Creator Tools</a>
+        <a href="/creator-tools/">Creator Tools</a>
         <a href="/articles/" aria-current="page">Articles</a>
         <a href="/links/">Links</a>
       </nav>
@@ -106,7 +106,7 @@
 <p>On December 26, 2026, we launched our first Creator Tool on flippinfinadventures.com: the <strong>Flippin Fin Sound Generator</strong>, a free browser tool that creates and downloads royalty-free music loops. It runs entirely in the browser, it's hosted on GitHub Pages, and the domain's DNS runs through Cloudflare. We were proud of how it worked. Then came the less exciting question: how would anyone who doesn't already follow us ever find it?</p>
 <p>Building a polished static web tool is only half the job. A search engine still has to <strong>discover</strong> the page, <strong>understand</strong> what it is, and decide it belongs in results for the searches people actually type. If none of that happens easily, a great tool can sit quietly on the web while people search for exactly what it does. So the same day, we put a small SEO foundation in place and registered the site with Google and Bing. Here's what we did, why each piece matters, and the lessons we'd pass along.</p>
 <h2 id="why-just-publish-it-isnt-enough">Why &quot;Just Publish It&quot; Isn't Enough</h2>
-<p>Search engines find pages by crawling: automated programs follow links and read files to learn what exists on a site. For a small, new site, there may be very few outside links pointing in, and a brand-new page like <code>/sound-generator/</code> might not be linked from many places yet. Crawlers can also struggle to tell what a page <em>is</em>. A page title that only says the product name doesn't tell anyone that it's a free music loop generator.</p>
+<p>Search engines find pages by crawling: automated programs follow links and read files to learn what exists on a site. For a small, new site, there may be very few outside links pointing in, and a brand-new page like <code>/creator-tools/sound-generator/</code> might not be linked from many places yet. Crawlers can also struggle to tell what a page <em>is</em>. A page title that only says the product name doesn't tell anyone that it's a free music loop generator.</p>
 <p>None of this means the tool is bad. It means the tool hasn't introduced itself. The fix is a handful of small, standard files and tags that speak the crawler's language, plus a one-time registration that tells the major search engines, &quot;This site exists, and here's the list of pages.&quot;</p>
 <h2 id="the-four-part-on-site-seo-foundation">The Four-Part On-Site SEO Foundation</h2>
 <p>These four pieces live on the website itself. We pushed all of them live on December 26.</p>
@@ -118,12 +118,12 @@ Allow: /<wbr>
 Sitemap: https:/<wbr>/<wbr>flippinfinadventures.com/<wbr>sitemap.xml</code></pre>
 <p>&quot;User-agent: *&quot; means every crawler. &quot;Allow: /&quot; means the whole site is open. The last line points crawlers to the sitemap, so even a bot that only checks <code>robots.txt</code> learns where the page list lives.</p>
 <h3 id="2-sitemapxml-the-table-of-contents">2. <code>sitemap.xml</code>: the table of contents</h3>
-<p>A sitemap is a machine-readable list of the pages you want search engines to know about. Ours initially listed <strong>8 URLs</strong>: the home page, <code>/links/</code>, the <code>/games/</code> hub, the four live games (Fin's Fly Box, Backcountry Ready, Track &amp; Sign, and Fin's Ice Toss), and <code>/sound-generator/</code>. Each entry carries a <code>lastmod</code> date so crawlers can see when a page last changed.</p>
+<p>A sitemap is a machine-readable list of the pages you want search engines to know about. Ours initially listed <strong>8 URLs</strong>: the home page, <code>/links/</code>, the <code>/games/</code> hub, the four live games (Fin's Fly Box, Backcountry Ready, Track &amp; Sign, and Fin's Ice Toss), and <code>/creator-tools/sound-generator/</code>. Each entry carries a <code>lastmod</code> date so crawlers can see when a page last changed.</p>
 <p>The practical benefit: when we add a new Creator Tool or game, we add its URL to the sitemap, and search engines have one reliable place to find it.</p>
 <h3 id="3-a-search-intent-and-meta-description">3. A search-intent <code>&lt;title&gt;</code> and meta description</h3>
 <p>The <code>&lt;title&gt;</code> tag is usually the clickable headline in search results, and the meta description is often the short summary underneath. Instead of naming only the product, the Sound Generator page leads with what someone would actually search for:</p>
 <ul><li><strong>Title:</strong> &quot;Free Royalty-Free Music Loop Generator | Flippin Fin Adventures&quot;</li><li><strong>Description:</strong> &quot;Create and download free, royalty-free acoustic background music clips up to 30 seconds with seamless looping — built 100% in your browser.&quot;</li></ul>
-<p>The page also sets a canonical link (<code>https://flippinfinadventures.com/sound-generator/</code>) so search engines know the one official address for it, plus Open Graph and Twitter card tags so shared links show a proper title, description, and preview image.</p>
+<p>The page also sets a canonical link (<code>https://flippinfinadventures.com/creator-tools/sound-generator/</code>) so search engines know the one official address for it, plus Open Graph and Twitter card tags so shared links show a proper title, description, and preview image.</p>
 <h3 id="4-webapplication-json-ld-structured-data">4. <code>WebApplication</code> JSON-LD structured data</h3>
 <p>Structured data is a small block of code, invisible to visitors, that describes the page in a format search engines read directly. On the Sound Generator page it's a JSON-LD block with <code>&quot;@type&quot;: &quot;WebApplication&quot;</code>, which says plainly: this page is a web app. It includes the app's name (&quot;Flippin Fin Sound Generator&quot;), its URL, the same description, <code>&quot;applicationCategory&quot;: &quot;MultimediaApplication&quot;</code>, <code>&quot;operatingSystem&quot;: &quot;Any&quot;</code>, browser requirements (&quot;Requires JavaScript and Web Audio API&quot;), a free offer (<code>&quot;price&quot;: &quot;0&quot;</code>), and Flippin Fin Adventures as the publisher.</p>
 <p>In plain English: instead of making a search engine guess from the page layout, we hand it a labeled fact sheet.</p>
@@ -149,7 +149,7 @@ Sitemap: https:/<wbr>/<wbr>flippinfinadventures.com/<wbr>sitemap.xml</code></pre
 <h2 id="what-happens-next">What Happens Next</h2>
 <p>Submitting a sitemap is a request, not a guarantee, and it isn't instant. Crawling and indexing usually take anywhere from a few days to a couple of weeks, and new sites can take longer. There's nothing to fix during that wait.</p>
 <p>Later, we'll check back in both dashboards:</p>
-<ul><li><strong>Indexing reports</strong> (Search Console's Pages report and Bing's equivalent) show which URLs are indexed and flag any that were skipped, with the reason.</li><li><strong>Search performance reports</strong> show the queries people typed, plus impressions, clicks, and average position. That's the real feedback on whether titles and descriptions match what people search for.</li><li><strong>URL inspection</strong> lets us check a single page, like <code>/sound-generator/</code>, and request indexing if it hasn't been picked up.</li></ul>
+<ul><li><strong>Indexing reports</strong> (Search Console's Pages report and Bing's equivalent) show which URLs are indexed and flag any that were skipped, with the reason.</li><li><strong>Search performance reports</strong> show the queries people typed, plus impressions, clicks, and average position. That's the real feedback on whether titles and descriptions match what people search for.</li><li><strong>URL inspection</strong> lets us check a single page, like <code>/creator-tools/sound-generator/</code>, and request indexing if it hasn't been picked up.</li></ul>
 <p>For now, the foundation is live, both search engines have been told the site exists, and every future tool and game starts from the same checklist. Building something great still comes first. Making sure it can be found is what lets people enjoy it.</p>
         </div>
 
@@ -158,7 +158,7 @@ Sitemap: https:/<wbr>/<wbr>flippinfinadventures.com/<wbr>sitemap.xml</code></pre
           <h2 id="cta-title">Flippin Fin Sound Generator</h2>
           <p>Make free, royalty-free background music loops with real sampled instruments, 100% in your browser. No sign-up.</p>
           <div class="btn-row left">
-            <a class="btn btn-dark" href="/sound-generator/">Open the Sound Generator <span aria-hidden="true">→</span></a>
+            <a class="btn btn-dark" href="/creator-tools/sound-generator/">Open the Sound Generator <span aria-hidden="true">→</span></a>
             <a class="btn btn-outline" href="https://flippinfinadventures.com/games/">Play Flippin Fin Games <span aria-hidden="true">→</span></a>
           </div>
         </aside>
@@ -177,7 +177,7 @@ Sitemap: https:/<wbr>/<wbr>flippinfinadventures.com/<wbr>sitemap.xml</code></pre
       <p class="footer-links">
         <a href="/">Home</a> ·
         <a href="/games/">Games</a> ·
-        <a href="/sound-generator/">Creator Tools</a> ·
+        <a href="/creator-tools/">Creator Tools</a> ·
         <a href="/articles/">Articles</a> ·
         <a href="/links/">Links</a>
       </p>

@@ -2,9 +2,9 @@
 
 Free, royalty-free real-instrument music loops up to 30 seconds, made 100% in your browser with seamless looping and instant `.wav` downloads.
 
-**Live:** https://flippinfinadventures.com/sound-generator/
+**Live:** https://flippinfinadventures.com/creator-tools/sound-generator/
 
-Part of the **Creator Tools** section on [flippinfinadventures.com](https://flippinfinadventures.com/#tools). No sign-up, no uploads, no server processing: every clip is generated locally with the Web Audio API.
+Part of the **Creator Tools** section on [Creator Tools](https://flippinfinadventures.com/creator-tools/). No sign-up, no uploads, no server processing: every clip is generated locally with the Web Audio API.
 
 ## Features
 

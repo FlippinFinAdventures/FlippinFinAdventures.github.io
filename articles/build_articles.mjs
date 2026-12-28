@@ -173,7 +173,7 @@ function head({ title, description, canonical, ogType, jsonLd, extraMeta = "" })
     '      <nav class="nav" aria-label="Primary">\n' +
     '        <a href="/">Home</a>\n' +
     '        <a href="/games/">Games</a>\n' +
-    '        <a href="/sound-generator/">Creator Tools</a>\n' +
+    '        <a href="/creator-tools/">Creator Tools</a>\n' +
     '        <a href="/articles/" aria-current="page">Articles</a>\n' +
     '        <a href="/links/">Links</a>\n' +
     "      </nav>\n    </div>\n  </header>\n\n";
@@ -185,7 +185,7 @@ const FOOTER =
   '      <p class="footer-links">\n' +
   '        <a href="/">Home</a> ·\n' +
   '        <a href="/games/">Games</a> ·\n' +
-  '        <a href="/sound-generator/">Creator Tools</a> ·\n' +
+  '        <a href="/creator-tools/">Creator Tools</a> ·\n' +
   '        <a href="/articles/">Articles</a> ·\n' +
   '        <a href="/links/">Links</a>\n' +
   "      </p>\n    </div>\n  </footer>\n\n" +
@@ -262,7 +262,7 @@ const outputs = new Map();
     '    <section class="section section-alt" aria-labelledby="explore-title">\n      <div class="wrap articles-explore">\n' +
     '        <div><p class="eyebrow">Keep exploring</p><h2 id="explore-title">More from Flippin Fin Adventures</h2></div>\n' +
     '        <div class="btn-row left">\n' +
-    '          <a class="btn btn-dark" href="/sound-generator/">Creator Tools <span aria-hidden="true">→</span></a>\n' +
+    '          <a class="btn btn-dark" href="/creator-tools/">Creator Tools <span aria-hidden="true">→</span></a>\n' +
     '          <a class="btn btn-outline" href="/games/">Flippin Fin Games <span aria-hidden="true">→</span></a>\n' +
     "        </div>\n      </div>\n    </section>\n  </main>\n" +
     FOOTER;

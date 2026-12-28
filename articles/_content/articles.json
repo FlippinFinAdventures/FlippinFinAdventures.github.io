@@ -59,7 +59,7 @@
         "links": [
           {
             "label": "Open the Sound Generator",
-            "href": "/sound-generator/",
+            "href": "/creator-tools/sound-generator/",
             "style": "btn-dark"
           },
           {
