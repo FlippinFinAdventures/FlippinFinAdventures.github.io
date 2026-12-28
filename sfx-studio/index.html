@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Sound Effects &amp; Transition Generator | Flippin Fin Adventures</title>
+  <meta name="description" content="Generate and download free, monetization-safe sound effects, whooshes, risers, impacts, UI pops, and outdoor foley as 48 kHz WAVs — 100% in your browser with no sign-up.">
+  <meta name="theme-color" content="#0f2a33">
+  <link rel="canonical" href="https://flippinfinadventures.com/sfx-studio/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FlippinFinAdventures">
+  <meta property="og:title" content="Free Sound Effects &amp; Transition Generator | Flippin Fin Adventures">
+  <meta property="og:description" content="Create free, royalty-free whooshes, risers, impacts, UI pops, outdoor foley, and layered stingers as 16-bit or 24-bit 48 kHz WAVs. 100% in your browser, no sign-up.">
+  <meta property="og:url" content="https://flippinfinadventures.com/sfx-studio/">
+  <meta property="og:image" content="https://flippinfinadventures.com/sfx-studio/assets/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Flippin Fin SFX &amp; Transition Stinger Studio showing sound categories, waveform display, parameter sliders, and stinger builder">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@FlippinFinAdv">
+  <meta name="twitter:title" content="Free Sound Effects &amp; Transition Generator | Flippin Fin Adventures">
+  <meta name="twitter:description" content="Create free, royalty-free whooshes, risers, impacts, UI pops, outdoor foley, and layered stingers as 48 kHz WAVs. 100% in your browser.">
+  <meta name="twitter:image" content="https://flippinfinadventures.com/sfx-studio/assets/preview.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Flippin Fin SFX & Transition Stinger Studio",
+    "url": "https://flippinfinadventures.com/sfx-studio/",
+    "description": "Generate and download free, monetization-safe sound effects, whooshes, risers, impacts, UI pops, outdoor foley, and layered transition stingers as 16-bit or 24-bit 48 kHz WAVs — 100% in your browser.",
+    "image": "https://flippinfinadventures.com/sfx-studio/assets/preview.png",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and Web Audio API",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Flippin Fin Adventures",
+      "url": "https://flippinfinadventures.com/"
+    }
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to SFX studio</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="FlippinFinAdventures home">
+        <img src="/assets/favicon-192.png" alt="" width="36" height="36">
+        <span>FlippinFin<span class="brand-accent">Adventures</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/games/">Games</a>
+        <a href="/#tools" aria-current="page">Creator Tools</a>
+        <a href="/articles/">Articles</a>
+        <a href="/links/">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="sfx-hero">
+    <div class="wrap sfx-hero-inner">
+      <p class="eyebrow">Creator Tools · Free Browser Tool</p>
+      <h1>SFX &amp; Transition Stinger Studio</h1>
+      <p class="sfx-sub">Craft monetization-safe whooshes, risers, impacts, UI pops, and realistic outdoor foley — or layer them into custom transition stingers. Exports peak-normalized 48 kHz WAVs right in your browser.</p>
+      <div class="sfx-badges">
+        <span class="sfx-badge accent">100% Royalty-Free &amp; CC0</span>
+        <span class="sfx-badge">16-bit &amp; 24-bit 48 kHz WAV</span>
+        <span class="sfx-badge">21 Sounds · 5 Categories</span>
+        <span class="sfx-badge">Zero Sign-Up · Client-Side</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="sfx-main" id="main">
+    <div class="wrap">
+      <!-- Studio Player & Waveform -->
+      <section class="studio-card" aria-label="Sound preview and export">
+        <div class="studio-top">
+          <div class="studio-meta">
+            <span class="active-sound-pill" id="activeSoundTitle">Cinematic Whoosh</span>
+            <span class="duration-pill" id="durationPill">1.10s · 48 kHz</span>
+            <span class="peak-pill" id="peakPill">Peak -1.0 dBFS</span>
+            <span class="seed-pill" id="seedPill">Seed #4821</span>
+            <span class="status-text" id="statusText" role="status" aria-live="polite">Ready</span>
+          </div>
+          <div class="studio-top-right">
+            <div class="bit-toggle" role="group" aria-label="WAV bit depth">
+              <button type="button" class="bit-btn active" data-bits="16" aria-pressed="true">16-bit</button>
+              <button type="button" class="bit-btn" data-bits="24" aria-pressed="false">24-bit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="waveform-wrap">
+          <canvas id="waveformCanvas" width="960" height="148" aria-label="Rendered audio waveform preview"></canvas>
+          <div class="waveform-labels">
+            <span id="wfStart">0.00s</span>
+            <span id="wfSourceTag">Procedural Web Audio</span>
+            <span id="wfEnd">1.10s</span>
+          </div>
+        </div>
+
+        <div class="studio-actions">
+          <button type="button" class="sfx-btn sfx-btn-primary" id="playBtn">
+            <span class="btn-icon" aria-hidden="true">▶</span> Preview Sound
+          </button>
+          <button type="button" class="sfx-btn sfx-btn-accent" id="downloadBtn">
+            <span class="btn-icon" aria-hidden="true">↓</span> Download WAV
+          </button>
+          <button type="button" class="sfx-btn sfx-btn-secondary" id="randomizeBtn" title="Generate a fresh variation">
+            <span class="btn-icon" aria-hidden="true">🎲</span> Variation
+          </button>
+          <button type="button" class="sfx-btn sfx-btn-secondary" id="resetBtn">Reset</button>
+          <button type="button" class="sfx-btn sfx-btn-secondary" id="saveFavBtn">★ Save Favorite</button>
+          <button type="button" class="sfx-btn sfx-btn-secondary" id="copyLinkBtn">🔗 Copy Link</button>
+        </div>
+      </section>
+
+      <!-- Category Filter & Sound Catalog -->
+      <section class="catalog-section" aria-label="Sound library">
+        <div class="cat-tabs" id="catTabs" role="tablist" aria-label="Sound categories">
+          <button type="button" class="cat-tab active" role="tab" aria-selected="true" data-cat="all">All (21)</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="transitions">Transitions (3)</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="risers">Risers &amp; Drops (3)</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="hits">Hits &amp; Impacts (3)</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="ui">UI Pops (3)</button>
+          <button type="button" class="cat-tab" role="tab" aria-selected="false" data-cat="foley">Outdoor Foley (9)</button>
+        </div>
+        <div class="preset-grid" id="presetGrid" role="group" aria-label="Sound presets"></div>
+      </section>
+
+      <!-- Parameter Sliders & Favorites -->
+      <div class="sfx-grid">
+        <section class="panel" aria-labelledby="shape-heading">
+          <div class="panel-head">
+            <h2 id="shape-heading">Sound Shaping</h2>
+            <span class="panel-sub">48 kHz Stereo · Auto-normalized -1 dBFS</span>
+          </div>
+
+          <div class="sliders-grid">
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="paramLength">
+                <span>Length</span>
+                <span class="ctrl-val" id="valLength">1.10 s</span>
+              </label>
+              <input class="sfx-range" type="range" id="paramLength" min="0.15" max="5.0" step="0.05" value="1.10">
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="paramPitch">
+                <span>Pitch</span>
+                <span class="ctrl-val" id="valPitch">0 st</span>
+              </label>
+              <input class="sfx-range" type="range" id="paramPitch" min="-12" max="12" step="1" value="0">
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="paramBrightness">
+                <span>Brightness / Tone</span>
+                <span class="ctrl-val" id="valBrightness">65%</span>
+              </label>
+              <input class="sfx-range" type="range" id="paramBrightness" min="0" max="100" step="1" value="65">
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="paramIntensity">
+                <span>Intensity / Punch</span>
+                <span class="ctrl-val" id="valIntensity">60%</span>
+              </label>
+              <input class="sfx-range" type="range" id="paramIntensity" min="0" max="100" step="1" value="60">
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="paramReverb">
+                <span>Reverb / Space</span>
+                <span class="ctrl-val" id="valReverb">25%</span>
+              </label>
+              <input class="sfx-range" type="range" id="paramReverb" min="0" max="100" step="1" value="25">
+            </div>
+
+            <div class="ctrl-group">
+              <label class="ctrl-label" for="paramWidth">
+                <span>Stereo Width</span>
+                <span class="ctrl-val" id="valWidth">75%</span>
+              </label>
+              <input class="sfx-range" type="range" id="paramWidth" min="0" max="100" step="1" value="75">
+            </div>
+
+            <div class="ctrl-group ctrl-span-2">
+              <label class="ctrl-label" for="paramFade">
+                <span>Tail Fade</span>
+                <span class="ctrl-val" id="valFade">25%</span>
+              </label>
+              <input class="sfx-range" type="range" id="paramFade" min="5" max="60" step="1" value="25">
+            </div>
+          </div>
+        </section>
+
+        <!-- Favorites Panel -->
+        <section class="panel" aria-labelledby="fav-heading">
+          <div class="panel-head">
+            <h2 id="fav-heading">Saved Favorites</h2>
+            <span class="panel-sub" id="favCount">0 saved</span>
+          </div>
+          <p class="panel-hint">Bookmark your go-to channel whooshes, pops, or foley settings right in this browser. Click any favorite to load it back instantly.</p>
+          <div class="fav-list" id="favList">
+            <p class="fav-empty">No favorites saved yet. Dial in a sound and hit <strong>★ Save Favorite</strong>.</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Stinger Builder (3-Layer Mini Timeline) -->
+      <section class="panel stinger-panel" aria-labelledby="stinger-heading">
+        <div class="panel-head stinger-head">
+          <div>
+            <h2 id="stinger-heading">Stinger Builder — Layer Up to 3 Sounds</h2>
+            <span class="panel-sub">Combine a whoosh into an impact or outdoor foley on a mini timeline and export one seamless WAV</span>
+          </div>
+          <div class="stinger-presets" role="group" aria-label="Quick stinger templates">
+            <button type="button" class="sfx-btn sfx-btn-secondary sfx-btn-small" data-stinger-preset="whoosh-impact">Whoosh → Boom</button>
+            <button type="button" class="sfx-btn sfx-btn-secondary sfx-btn-small" data-stinger-preset="riser-drop">Riser → Drop → Ding</button>
+            <button type="button" class="sfx-btn sfx-btn-secondary sfx-btn-small" data-stinger-preset="fishing-cast">Cast → Splash → Drag</button>
+          </div>
+        </div>
+
+        <div class="stinger-timeline-viz" id="stingerTimelineViz" aria-label="Stinger layer timeline preview"></div>
+        <div class="stinger-layers" id="stingerLayers"></div>
+
+        <div class="stinger-actions">
+          <button type="button" class="sfx-btn sfx-btn-secondary sfx-btn-small" id="addLayerBtn">+ Add Layer</button>
+          <button type="button" class="sfx-btn sfx-btn-secondary sfx-btn-small" id="useCurrentLayerBtn">+ Add Current Sound</button>
+          <div class="stinger-actions-right">
+            <span class="stinger-status" id="stingerStatus">3 layers · ready</span>
+            <button type="button" class="sfx-btn sfx-btn-primary sfx-btn-small" id="playStingerBtn">▶ Preview Stinger</button>
+            <button type="button" class="sfx-btn sfx-btn-accent sfx-btn-small" id="downloadStingerBtn">↓ Export Stinger WAV</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="sfx-note">
+        <div>
+          <strong>Monetization-Safe Audio:</strong> Procedural Web Audio synthesis paired with verified CC0 1.0 &amp; U.S. National Park Service Public Domain field recordings. Exports peak-normalized 16-bit or 24-bit 48 kHz stereo <code>.wav</code> with zero server uploads.
+        </div>
+        <a href="./CREDITS.md">Audio Credits &amp; CC0 Sources →</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 FlippinFinAdventures · Colorado Front Range</p>
+      <p class="footer-links">
+        <a href="/">Home</a> ·
+        <a href="/games/">Games</a> ·
+        <a href="/#tools">Creator Tools</a> ·
+        <a href="/articles/">Articles</a> ·
+        <a href="/links/">Links</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "196da2d0b7604292bf527c5672e22771"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
