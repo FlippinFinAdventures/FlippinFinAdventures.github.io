@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why New GitHub Repos Get Cloned Fast &amp; What Never to Push | Flippin Fin Adventures</title>
+  <meta name="description" content="New public GitHub repos get cloned by automated bots within minutes. See why deleting a leaked secret doesn't undo it, plus a quick pre-push privacy checklist.">
+  <meta name="theme-color" content="#0f2a33">
+  <link rel="canonical" href="https://flippinfinadventures.com/articles/github-clones-pre-push-privacy/">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="FlippinFinAdventures">
+  <meta property="og:title" content="Why New GitHub Repos Get Cloned Fast &amp; What Never to Push | Flippin Fin Adventures">
+  <meta property="og:description" content="New public GitHub repos get cloned by automated bots within minutes. See why deleting a leaked secret doesn't undo it, plus a quick pre-push privacy checklist.">
+  <meta property="og:url" content="https://flippinfinadventures.com/articles/github-clones-pre-push-privacy/">
+  <meta property="og:image" content="https://flippinfinadventures.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Flippin' Fins banner with Fin the cartoon fish at an alpine lake">
+  <meta property="article:published_time" content="2026-12-28">
+  <meta property="article:modified_time" content="2026-12-28">
+  <meta property="article:author" content="Rich Fisch">
+  <meta property="article:section" content="DIY &amp; Privacy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@FlippinFinAdv">
+  <meta name="twitter:title" content="Why New GitHub Repos Get Cloned Fast &amp; What Never to Push | Flippin Fin Adventures">
+  <meta name="twitter:description" content="New public GitHub repos get cloned by automated bots within minutes. See why deleting a leaked secret doesn't undo it, plus a quick pre-push privacy checklist.">
+  <meta name="twitter:image" content="https://flippinfinadventures.com/assets/og-image.jpg">
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Why Your Brand-New GitHub Repo Gets Cloned Immediately (And What to Never Push)",
+  "description": "New public GitHub repos get cloned by automated bots within minutes. See why deleting a leaked secret doesn't undo it, plus a quick pre-push privacy checklist.",
+  "author": {
+    "@type": "Person",
+    "name": "Rich Fisch"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Flippin Fin Adventures",
+    "url": "https://flippinfinadventures.com/",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://flippinfinadventures.com/assets/favicon-192.png"
+    }
+  },
+  "datePublished": "2026-12-28",
+  "dateModified": "2026-12-28",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://flippinfinadventures.com/articles/github-clones-pre-push-privacy/"
+  },
+  "url": "https://flippinfinadventures.com/articles/github-clones-pre-push-privacy/",
+  "image": "https://flippinfinadventures.com/assets/og-image.jpg",
+  "articleSection": "DIY & Privacy",
+  "keywords": "GitHub, Privacy, Pre-Push Checklist",
+  "inLanguage": "en"
+}
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/articles/articles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="FlippinFinAdventures home">
+        <img src="/assets/favicon-192.png" alt="" width="36" height="36">
+        <span>FlippinFin<span class="brand-accent">Adventures</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/games/">Games</a>
+        <a href="/sound-generator/">Creator Tools</a>
+        <a href="/articles/" aria-current="page">Articles</a>
+        <a href="/links/">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <article class="article">
+      <header class="article-hero">
+        <div class="wrap article-measure">
+          <p class="breadcrumb"><a href="/articles/"><span aria-hidden="true">←</span> All Articles</a></p>
+          <p class="eyebrow">DIY &amp; Privacy</p>
+          <h1>Why Your Brand-New GitHub Repo Gets Cloned Immediately (And What to Never Push)</h1>
+          <p class="article-byline"><span>By <strong>Rich Fisch</strong> · Flippin Fin Adventures</span><span><time datetime="2026-12-28">December 28, 2026</time> · 2 min read</span></p>
+        </div>
+      </header>
+
+      <div class="wrap article-measure article-body">
+        <nav class="article-toc" aria-labelledby="toc-title">
+          <p id="toc-title" class="toc-title">In this article</p>
+          <ol><li><a href="#whats-actually-cloning-your-code">What's Actually Cloning Your Code</a></li><li><a href="#why-ill-just-delete-it-doesnt-work">Why &quot;I'll Just Delete It&quot; Doesn't Work</a></li><li><a href="#a-quick-pre-push-checklist">A Quick Pre-Push Checklist</a></li></ol>
+        </nav>
+        <div class="article-content">
+<p>If you've ever published a brand-new public repository on GitHub and checked your traffic stats a few days later, you might have done a double take. On our own Flippin Fin Adventures GitHub account, four new public repositories racked up <strong>240 clones in two weeks</strong>—even though three of them had <strong>zero to five web page views</strong>. A simple profile README with zero web views had 51 clones. A static website repo with one web view had 94.</p>
+<p>Those aren't dozens of curious developers stumbling onto a new repo. They're automated bots.</p>
+<h2 id="whats-actually-cloning-your-code">What's Actually Cloning Your Code</h2>
+<p>Every time you create a public repository or push a new commit, GitHub broadcasts it on its public events feed. Within minutes, automated crawlers react to that stream and run <code>git clone</code> without ever opening your repo in a browser. Some are harmless—code search indexers, academic datasets, and public archive bots. Others are <strong>secret-scanners</strong> actively hunting for accidentally committed API keys, cloud credentials, database passwords, and personal access tokens.</p>
+<p>Because GitHub doesn't reveal who clones a public repository, you only see the spike in aggregate numbers right after each push.</p>
+<h2 id="why-ill-just-delete-it-doesnt-work">Why &quot;I'll Just Delete It&quot; Doesn't Work</h2>
+<p>A common mistake is pushing a sensitive file by accident, realizing it two minutes later, and pushing a second commit to remove it. That doesn't undo the leak for two reasons:</p>
+<ol><li><strong>Git remembers everything.</strong> Removing a file in a new commit still leaves the original secret sitting in your commit history.</li><li><strong>Scanners are faster than you.</strong> Automated bots often clone a repo within seconds or minutes of a push—meaning a leaked key can be harvested before you even notice the mistake.</li></ol>
+<p>If a real API key or token ever hits a public repo, the only safe fix is to <strong>revoke and rotate it immediately</strong>, not just delete the file.</p>
+<h2 id="a-quick-pre-push-checklist">A Quick Pre-Push Checklist</h2>
+<p>Building in public is one of the best ways to share projects, games, and tools—you just have to treat every <code>git push</code> as permanent the instant it happens. Before pushing to any public repository, double-check that you've left out:</p>
+<ul><li><strong>Secrets and <code>.env</code> files:</strong> Never commit API keys, OAuth tokens, passwords, or <code>.env</code> files. Add <code>.env</code> and secret folders to <code>.gitignore</code>, and commit a blank <code>.env.example</code> template instead.</li><li><strong>Personal names and email addresses:</strong> Check your Git commit identity (<code>git config user.name</code> and <code>user.email</code>). Use your brand or handle and GitHub's <code>users.noreply.github.com</code> address so your personal email isn't baked into every commit.</li><li><strong>Local file paths and machine details:</strong> Hardcoded paths like <code>/Users/yourname/...</code> or <code>C:\Users\yourname\...</code> quietly leak usernames and local setup details. Use relative paths or environment variables.</li><li><strong>Hidden image metadata (EXIF/GPS):</strong> Photos and screenshots can carry GPS coordinates, camera info, and timestamps inside the file. Strip metadata from images before adding them to a public repo.</li><li><strong>Live upload or production configs:</strong> Keep live deployment tokens, private channel IDs, and personal automation scripts in a private environment, not in public template repos.</li></ul>
+<p>Public code is read by machines long before it's read by people. A 30-second check before you push keeps your keys safe, your privacy intact, and your projects clean from day one.</p>
+        </div>
+
+        <aside class="article-cta" aria-labelledby="cta-title">
+          <p class="eyebrow">Build with us</p>
+          <h2 id="cta-title">See what the Fisch family is building</h2>
+          <p>Browse our DIY builds on GitHub, or play the free Flippin Fin browser games.</p>
+          <div class="btn-row left">
+            <a class="btn btn-dark" href="https://github.com/FlippinFinAdventures" rel="noopener">DIY builds on GitHub <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline" href="https://flippinfinadventures.com/games/">Play Flippin Fin Games <span aria-hidden="true">→</span></a>
+          </div>
+        </aside>
+        <section class="related" aria-labelledby="related-title">
+          <h2 id="related-title">Related article</h2>
+          <a class="card related-card" href="/articles/creator-tools-seo-search-console/"><span class="badge">Creator Tools &amp; SEO</span><strong>Why a Great Browser Tool Isn't Enough: SEO, Sitemaps, and Search Console for Creator Tools</strong><span>7 min read <span aria-hidden="true">→</span></span></a>
+        </section>
+        <p class="back-link"><a href="/articles/"><span aria-hidden="true">←</span> Back to Articles</a></p>
+      </div>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 FlippinFinAdventures · Colorado Front Range</p>
+      <p class="footer-links">
+        <a href="/">Home</a> ·
+        <a href="/games/">Games</a> ·
+        <a href="/sound-generator/">Creator Tools</a> ·
+        <a href="/articles/">Articles</a> ·
+        <a href="/links/">Links</a>
+      </p>
+    </div>
+  </footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "196da2d0b7604292bf527c5672e22771"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

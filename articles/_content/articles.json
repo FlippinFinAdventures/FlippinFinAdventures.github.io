@@ -1,0 +1,74 @@
+{
+  "hub": {
+    "seoTitle": "Field Notes & Build Logs: DIY, Privacy & Creator Tools | Flippin Fin Adventures",
+    "description": "Field notes and build logs from Flippin Fin Adventures: GitHub privacy tips, DIY lessons, and SEO guides for free browser games and Creator Tools."
+  },
+  "articles": [
+    {
+      "slug": "github-clones-pre-push-privacy",
+      "source": "github-clones-pre-push-privacy.md",
+      "seoTitle": "Why New GitHub Repos Get Cloned Fast & What Never to Push | Flippin Fin Adventures",
+      "description": "New public GitHub repos get cloned by automated bots within minutes. See why deleting a leaked secret doesn't undo it, plus a quick pre-push privacy checklist.",
+      "category": "DIY & Privacy",
+      "tags": [
+        "GitHub",
+        "Privacy",
+        "Pre-Push Checklist"
+      ],
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "summary": "Four new public Flippin Fin Adventures repos racked up 240 clones in two weeks with almost no web views. Here's why automated bots clone brand-new repos so fast, why deleting a leaked secret doesn't undo it, and a 30-second pre-push privacy checklist.",
+      "cta": {
+        "eyebrow": "Build with us",
+        "title": "See what the Fisch family is building",
+        "text": "Browse our DIY builds on GitHub, or play the free Flippin Fin browser games.",
+        "links": [
+          {
+            "label": "DIY builds on GitHub",
+            "href": "https://github.com/FlippinFinAdventures",
+            "external": true,
+            "style": "btn-dark"
+          },
+          {
+            "label": "Play Flippin Fin Games",
+            "href": "https://flippinfinadventures.com/games/",
+            "style": "btn-outline"
+          }
+        ]
+      }
+    },
+    {
+      "slug": "creator-tools-seo-search-console",
+      "source": "creator-tools-seo-search-console.md",
+      "seoTitle": "SEO for Creator Tools: Sitemaps, robots.txt & Search Console | Flippin Fin Adventures",
+      "description": "How we made the free Flippin Fin Sound Generator findable with robots.txt, sitemap.xml, search-intent titles, WebApplication JSON-LD, and Search Console.",
+      "category": "Creator Tools & SEO",
+      "tags": [
+        "SEO",
+        "Sitemaps",
+        "Search Console",
+        "Creator Tools"
+      ],
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "summary": "Building a polished browser tool is only half the job. Here's the four-part SEO foundation we added for the Flippin Fin Sound Generator, how we registered the site with Google Search Console and Bing, and the privacy lessons for a pseudonymous creator brand.",
+      "cta": {
+        "eyebrow": "Try the tool",
+        "title": "Flippin Fin Sound Generator",
+        "text": "Make free, royalty-free background music loops with real sampled instruments, 100% in your browser. No sign-up.",
+        "links": [
+          {
+            "label": "Open the Sound Generator",
+            "href": "/sound-generator/",
+            "style": "btn-dark"
+          },
+          {
+            "label": "Play Flippin Fin Games",
+            "href": "https://flippinfinadventures.com/games/",
+            "style": "btn-outline"
+          }
+        ]
+      }
+    }
+  ]
+}
