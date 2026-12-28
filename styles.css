@@ -250,3 +250,13 @@ h3 { margin: 0 0 .35rem; font-size: 1.15rem; font-weight: 800; line-height: 1.25
 /* Creator Tools feature card: show the full 16:9 tool preview without cropping */
 .tools-feature .feature-media { display: flex; align-items: center; background: var(--pine-deep); }
 .tools-feature .feature-media img { height: auto; aspect-ratio: 16 / 9; object-fit: contain; object-position: center; }
+
+/* Illustrated titled card art: desktop overview panels show one collage so titles are not cropped */
+.games-overview-shots .overview-collage { display: none; }
+@media (min-width: 761px) {
+  .games-overview-shots .overview-shot { display: none; }
+  .games-overview-shots .overview-collage {
+    display: block; position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: contain; object-position: center; border-radius: 7px;
+  }
+}

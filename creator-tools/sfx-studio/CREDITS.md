@@ -36,3 +36,6 @@ All sound effects in the SFX & Transition Stinger Studio are either **100% proce
 - **Hits & Impacts:** Cinematic Boom, Punchy Hit, Metallic Stinger
 - **UI Pops:** Bubble Pop, Camera / UI Click, Bright Ding
 - **Outdoor Foley (Physical Modeling):** Bobber Plop, Fishing Reel Zip, Line Drag Ratchet, Trail Footsteps (Gravel/Snow)
+
+## Card Art
+- `assets/preview.png`: AI-generated illustration created for Flippin Fin Adventures, with the title "SFX & Transition Stinger Studio" added by us. All metadata removed.

@@ -30,3 +30,6 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ---
 © 2026 Flippin Fin Adventures
+
+## Card Art
+- `assets/preview.png`: AI-generated illustration created for Flippin Fin Adventures, with the title "Sound Generator" added by us. All metadata removed.
