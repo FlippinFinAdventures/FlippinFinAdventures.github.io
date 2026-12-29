@@ -24,9 +24,6 @@
 .ct-breadcrumb { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; font-size: .85rem; font-weight: 600; color: #d7ebf2; margin-bottom: .25rem; }
 .ct-breadcrumb a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 .ct-breadcrumb a:hover { color: #ffe3b8; }
-@media (min-width: 1101px) {
-  .ct-grid { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
-}
 @media (max-width: 1000px) {
   .ct-soon { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
