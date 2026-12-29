@@ -270,8 +270,3 @@ h3 { margin: 0 0 .35rem; font-size: 1.15rem; font-weight: 800; line-height: 1.25
 @media (max-width: 760px) {
   #tools .games-overview-shots .overview-shot-third { grid-column: auto; width: auto; justify-self: stretch; }
 }
-
-/* Games overview on mobile: five game previews, the last one centered on its own row */
-@media (max-width: 760px) {
-  #games .games-overview-shots .overview-shot-last { grid-column: 1 / -1; width: calc(50% - 3px); justify-self: center; }
-}
