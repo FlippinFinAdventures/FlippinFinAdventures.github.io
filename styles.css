@@ -260,3 +260,8 @@ h3 { margin: 0 0 .35rem; font-size: 1.15rem; font-weight: 800; line-height: 1.25
     object-fit: contain; object-position: center; border-radius: 7px;
   }
 }
+
+/* Creator Tools overview on mobile: third tool preview spans the row, centered */
+@media (max-width: 760px) {
+  .games-overview-shots .overview-shot-third { grid-column: 1 / -1; width: calc(50% - 3px); justify-self: center; }
+}
