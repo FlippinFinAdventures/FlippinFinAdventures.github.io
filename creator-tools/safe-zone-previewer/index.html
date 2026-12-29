@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Free YouTube Shorts Safe Zone Checker &amp; Thumbnail Previewer | Flippin Fin Adventures</title>
+  <meta name="description" content="Check YouTube Shorts, TikTok, Reels, and Stories safe zones on your vertical video or image, and preview thumbnails at real sizes. Free, in your browser: your files stay on your device.">
+  <meta name="theme-color" content="#0f2a33">
+  <link rel="canonical" href="https://flippinfinadventures.com/creator-tools/safe-zone-previewer/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FlippinFinAdventures">
+  <meta property="og:title" content="Free YouTube Shorts Safe Zone Checker &amp; Thumbnail Previewer | Flippin Fin Adventures">
+  <meta property="og:description" content="See what platform buttons and captions cover on Shorts, TikTok, Reels, and Stories, check your text boxes, preview thumbnails at real sizes, and download transparent safe-zone guides. Your files stay on your device.">
+  <meta property="og:url" content="https://flippinfinadventures.com/creator-tools/safe-zone-previewer/">
+  <meta property="og:image" content="https://flippinfinadventures.com/creator-tools/safe-zone-previewer/assets/preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Shorts &amp; Thumbnail Safe-Zone Previewer card art: a phone showing a mountain river video with glowing dashed safe-zone guides beside a landscape thumbnail frame on a camp table">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@FlippinFinAdv">
+  <meta name="twitter:title" content="Free YouTube Shorts Safe Zone Checker &amp; Thumbnail Previewer | Flippin Fin Adventures">
+  <meta name="twitter:description" content="Check Shorts, TikTok, Reels, and Stories safe zones on your vertical video or image, and preview thumbnails at real sizes. Your files stay on your device.">
+  <meta name="twitter:image" content="https://flippinfinadventures.com/creator-tools/safe-zone-previewer/assets/preview.png">
+  <meta name="twitter:image:alt" content="Shorts &amp; Thumbnail Safe-Zone Previewer card art: a phone showing a mountain river video with glowing dashed safe-zone guides beside a landscape thumbnail frame on a camp table">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Shorts & Thumbnail Safe-Zone Previewer",
+    "url": "https://flippinfinadventures.com/creator-tools/safe-zone-previewer/",
+    "description": "Free browser tool that previews where platform interface elements cover vertical videos and images on YouTube Shorts, TikTok, Instagram Reels, and Instagram/Facebook Stories, shows a universal safe zone, flags text boxes that overlap unsafe areas, previews 16:9 thumbnails at realistic sizes, and exports preview snapshots and transparent safe-zone guide templates — 100% on your device.",
+    "image": "https://flippinfinadventures.com/creator-tools/safe-zone-previewer/assets/preview.png",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any",
+    "browserRequirements": "Requires JavaScript and HTML canvas",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Flippin Fin Adventures",
+      "url": "https://flippinfinadventures.com/"
+    }
+  }
+  </script>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon-192.png">
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="/creator-tools/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the previewer</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="FlippinFinAdventures home">
+        <img src="/assets/favicon-192.png" alt="" width="36" height="36">
+        <span>FlippinFin<span class="brand-accent">Adventures</span></span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">Home</a>
+        <a href="/games/">Games</a>
+        <a href="/creator-tools/" aria-current="true">Creator Tools</a>
+        <a href="/articles/">Articles</a>
+        <a href="/links/">Links</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="ps-hero">
+    <div class="wrap ps-hero-inner">
+      <nav class="ct-breadcrumb" aria-label="Breadcrumb"><a href="/creator-tools/">Creator Tools</a> <span aria-hidden="true">›</span> <span aria-current="page">Shorts &amp; Thumbnail Safe-Zone Previewer</span></nav>
+      <p class="eyebrow">Free Browser Tool</p>
+      <h1>Shorts &amp; Thumbnail Safe-Zone Previewer</h1>
+      <p class="ps-sub">See whether text, faces, and logos in your vertical videos and thumbnails get covered by platform buttons and captions before you post. Play your video under the guides, check your text boxes, and download transparent guide templates for your editor.</p>
+      <p class="ps-privacy"><span aria-hidden="true">🛡️</span> <strong>Your files never leave your device.</strong><span class="ps-privacy-extra"> Everything happens in your browser. Nothing is uploaded.</span></p>
+      <div class="ps-badges">
+        <span class="ps-badge accent">100% Private · Client-Side</span>
+        <span class="ps-badge">Shorts · TikTok · Reels · Stories</span>
+        <span class="ps-badge">Video Playback &amp; Scrubbing</span>
+        <span class="ps-badge">Thumbnail Size Preview</span>
+        <span class="ps-badge">Transparent Guide PNGs</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="ps-main" id="main">
+    <div class="wrap">
+
+      <!-- 1. Load -->
+      <section class="panel ps-load" aria-labelledby="load-heading">
+        <div class="panel-head">
+          <h2 id="load-heading"><span class="ps-step" aria-hidden="true">1</span> Add a video or image</h2>
+          <span class="panel-sub">MP4, MOV, WebM · JPG, PNG, WebP · paste with Ctrl+V / ⌘V</span>
+        </div>
+        <div class="ps-drop" id="dropZone">
+          <input type="file" id="fileInput" accept="video/mp4,video/quicktime,video/webm,video/x-m4v,image/jpeg,image/png,image/webp,image/gif,.mp4,.m4v,.mov,.webm,.jpg,.jpeg,.png,.webp" hidden>
+          <div class="ps-drop-inner">
+            <span class="ps-drop-icon" aria-hidden="true">📱</span>
+            <p class="ps-drop-title">Drag &amp; drop a video or image here</p>
+            <p class="ps-drop-sub">or paste an image from your clipboard</p>
+            <button type="button" class="ps-btn ps-btn-primary" id="pickBtn">Choose file</button>
+          </div>
+        </div>
+        <details class="ps-trust" id="privacyCallout">
+          <summary>
+            <svg class="ps-trust-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+            <strong class="ps-trust-title">100% private: your files stay on your device.</strong>
+            <span class="ps-trust-toggle"><span>How we keep it private</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg></span>
+          </summary>
+          <div class="ps-trust-body" id="privacyDetails">
+            <p>Your videos and images are opened and previewed entirely inside your own browser, on your own device. They are never uploaded to Flippin Fin Adventures or any other server, and we never store them. No one else can see, access, or use them through this tool.</p>
+            <p>No account or sign-up is needed. Nothing about your files is saved by this tool. Only your tool settings (like the selected platform, overlay toggles, and thumbnail options) are remembered in your own browser, and you can clear them at any time.</p>
+            <p>Once this page has loaded, you can keep previewing and downloading guides even if you go offline.</p>
+            <p>This page uses privacy-friendly, cookie-free Cloudflare Web Analytics only for anonymous page-view counts and page-performance stats. It never receives your files or their data.</p>
+            <p class="ps-trust-tip"><strong>Check it yourself:</strong> open your browser's developer tools and watch the Network tab while you use this tool.</p>
+            <div class="ps-trust-clear">
+              <button type="button" class="ps-clear-settings" id="clearSettingsBtn">Clear saved settings</button>
+              <span class="ps-clear-status" id="clearSettingsStatus" role="status" aria-live="polite"></span>
+            </div>
+          </div>
+        </details>
+        <p class="ps-status" id="loadStatus" role="status" aria-live="polite"></p>
+        <ul class="ps-messages" id="loadMessages" aria-live="polite"></ul>
+      </section>
+
+      <!-- 2. Preview -->
+      <section class="panel sz-preview" id="previewSection" aria-labelledby="preview-heading">
+        <div class="panel-head">
+          <h2 id="preview-heading"><span class="ps-step" aria-hidden="true">2</span> Preview safe zones</h2>
+          <span class="panel-sub" id="mediaInfo">No file loaded · showing a sample guide frame</span>
+        </div>
+
+        <div class="sz-work">
+          <div class="sz-stage-col">
+            <div class="sz-modebar" id="modeBar">
+              <div class="sz-modes" role="radiogroup" aria-label="Preview mode" id="modeGroup"></div>
+              <div class="sz-mode-select">
+                <label class="ps-label" for="modeSelect">Preview mode</label>
+                <select class="ps-input" id="modeSelect"></select>
+              </div>
+            </div>
+
+            <div class="sz-stage" id="stage">
+              <canvas id="previewCanvas" width="1080" height="1920" tabindex="0" aria-describedby="canvasHelp" aria-label="Safe-zone preview"></canvas>
+              <div class="sz-boxes" id="boxLayer" aria-label="Text boxes"></div>
+            </div>
+            <p class="ps-sr" id="canvasHelp">Text boxes can be moved with the arrow keys and resized with Shift plus the arrow keys. Press Delete to remove the selected box.</p>
+
+            <div class="sz-video" id="videoBar" hidden>
+              <button type="button" class="ps-btn ps-btn-secondary ps-btn-small" id="playBtn" aria-label="Play video">▶ Play</button>
+              <label class="ps-sr" for="seekBar">Video position</label>
+              <input type="range" id="seekBar" min="0" max="1000" step="1" value="0">
+              <span class="sz-time" id="timeLabel">0:00 / 0:00</span>
+              <button type="button" class="ps-btn ps-btn-secondary ps-btn-small" id="muteBtn" aria-pressed="true" aria-label="Unmute video">🔇</button>
+            </div>
+            <video id="mediaVideo" playsinline muted preload="auto" hidden></video>
+
+            <div class="sz-thumbs" id="thumbGrid" hidden aria-label="Thumbnail size previews"></div>
+
+            <p class="sz-warn" id="aspectWarn" role="status" hidden></p>
+            <p class="ps-hint sz-stage-hint" id="stageHint">Drag on the preview to draw a text box where your captions or titles sit.</p>
+            <p class="sz-unofficial" id="unofficialNote">Unofficial guide. Platform layouts vary by device and change over time. Platform names are used only to describe each layout; this tool is not affiliated with any platform.</p>
+          </div>
+
+          <div class="sz-side">
+            <!-- Guides -->
+            <section class="sz-panel" id="guidesPanel" aria-labelledby="guides-heading">
+              <div class="panel-head sz-panel-head">
+                <h2 id="guides-heading"><span class="ps-step" aria-hidden="true">3</span> Guides &amp; overlays</h2>
+              </div>
+              <div class="sz-vertical-only" id="guideToggles">
+                <label class="sz-check"><input type="checkbox" id="tgUi" checked> <span>Platform UI mock</span></label>
+                <label class="sz-check"><input type="checkbox" id="tgShade" checked> <span>Unsafe-area shading</span></label>
+                <label class="sz-check"><input type="checkbox" id="tgSafe" checked> <span>Safe-box guide</span></label>
+                <label class="sz-check"><input type="checkbox" id="tgGrid"> <span>Center &amp; thirds grid</span></label>
+                <div class="ps-ctrl sz-opacity">
+                  <label class="ps-label" for="opacity"><span>Overlay opacity</span> <span class="ps-val" id="opacityVal">60%</span></label>
+                  <input type="range" id="opacity" min="10" max="100" step="5" value="60">
+                </div>
+                <p class="sz-legend" aria-hidden="true"><span class="sz-key sz-key-unsafe"></span> Covered by platform UI <span class="sz-key sz-key-safe"></span> Safe area</p>
+                <dl class="sz-margins" id="marginList"></dl>
+              </div>
+
+              <div class="sz-thumb-only" id="thumbOptions" hidden>
+                <div class="ps-ctrl">
+                  <label class="ps-label" for="thumbTitle">Mock title line</label>
+                  <input class="ps-input" type="text" id="thumbTitle" maxlength="100" value="Sample title: a day on the river" autocomplete="off">
+                </div>
+                <div class="ps-ctrl">
+                  <label class="ps-label" for="durationText">Duration badge text</label>
+                  <input class="ps-input" type="text" id="durationText" maxlength="8" value="12:34" autocomplete="off" spellcheck="false">
+                </div>
+                <label class="sz-check"><input type="checkbox" id="tgDuration" checked> <span>Show duration badge</span></label>
+                <label class="sz-check"><input type="checkbox" id="tgProgress"> <span>Show watch-progress bar</span></label>
+                <label class="sz-check"><input type="checkbox" id="tgSquint"> <span>Squint test (blur &amp; shrink)</span></label>
+                <fieldset class="ps-fieldset sz-bg">
+                  <legend>Page background</legend>
+                  <label class="ps-radio"><input type="radio" name="thumbBg" value="light" checked> Light</label>
+                  <label class="ps-radio"><input type="radio" name="thumbBg" value="dark"> Dark</label>
+                </fieldset>
+              </div>
+            </section>
+
+            <!-- Text boxes -->
+            <section class="sz-panel" id="textPanel" aria-labelledby="text-heading">
+              <div class="panel-head sz-panel-head">
+                <h2 id="text-heading"><span class="ps-step" aria-hidden="true">4</span> Text-box check</h2>
+              </div>
+              <div class="sz-text-actions">
+                <button type="button" class="ps-btn ps-btn-secondary ps-btn-small" id="addBoxBtn">＋ Add text box</button>
+                <button type="button" class="ps-btn ps-btn-secondary ps-btn-small" id="clearBoxesBtn">Clear boxes</button>
+              </div>
+              <ul class="sz-boxlist" id="boxList" aria-label="Text boxes"></ul>
+              <div class="sz-check-result" id="checkResult" role="status" aria-live="polite"></div>
+              <p class="ps-hint">Drag on the preview to draw a box, or add one. Drag a box to move it; drag its corner to resize. With a box selected: arrows move, Shift+arrows resize, Delete removes.</p>
+            </section>
+
+            <!-- Export -->
+            <section class="sz-panel" id="exportPanel" aria-labelledby="export-heading">
+              <div class="panel-head sz-panel-head">
+                <h2 id="export-heading"><span class="ps-step" aria-hidden="true">5</span> Export</h2>
+              </div>
+              <div class="ps-actions sz-exports">
+                <button type="button" class="ps-btn ps-btn-accent" id="snapshotBtn">↓ Preview snapshot (PNG)</button>
+                <button type="button" class="ps-btn ps-btn-primary" id="guideBtn">↓ Transparent guide (PNG)</button>
+              </div>
+              <p class="ps-hint" id="exportHint">The guide is a transparent 1080 × 1920 overlay to drop on a top track in your editor as a guide layer. Hide or delete it before exporting.</p>
+              <p class="ps-status" id="exportStatus" role="status" aria-live="polite"></p>
+            </section>
+          </div>
+        </div>
+      </section>
+
+      <aside class="ps-note">
+        <div>
+          <strong>How the safe zones work:</strong> each platform mode shades the areas where its buttons, captions, username, and top bar usually sit, using published guidance and widely cited measurements on a 1080 × 1920 frame. The universal zone is the area that stays clear on all of them. Unofficial guide. Platform layouts vary by device and change over time.
+        </div>
+        <a href="./CREDITS.md">Credits &amp; sources →</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p>© 2026 FlippinFinAdventures · Colorado Front Range</p>
+      <p class="footer-links">
+        <a href="/">Home</a> ·
+        <a href="/games/">Games</a> ·
+        <a href="/creator-tools/">Creator Tools</a> ·
+        <a href="/articles/">Articles</a> ·
+        <a href="/links/">Links</a>
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "196da2d0b7604292bf527c5672e22771"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
